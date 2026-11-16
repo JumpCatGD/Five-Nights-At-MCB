@@ -3,3 +3,5 @@ Temp/
 Obj/
 Build/
 Logs/
+bin/
+.vs/

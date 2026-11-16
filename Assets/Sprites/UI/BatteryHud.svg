@@ -1,0 +1,11 @@
+<svg width="243" height="95" viewBox="0 0 243 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="2" y="2" width="218.793" height="90.8166" rx="4" stroke-width="4" stroke="white"/>
+<mask id="stroke0_25_10" fill="white">
+<path d="M220.721 22.7975H237C240.314 22.7975 243 25.4837 243 28.7975V66.0192C243 69.3329 240.314 72.0192 237 72.0192H220.721V22.7975Z"/>
+</mask>
+<path d="M220.721 22.7975H237C240.314 22.7975 243 25.4837 243 28.7975V66.0192C243 69.3329 240.314 72.0192 237 72.0192H220.721V22.7975Z" stroke-width="8" stroke="white" mask="url(#stroke0_25_10)"/>
+<rect x="7" y="5" width="50" height="84" rx="3" fill="white"/>
+<rect x="59" y="5" width="51" height="84" rx="3" fill="white"/>
+<rect x="112" y="5" width="50" height="84" rx="3" fill="white"/>
+<rect x="164" y="5" width="51" height="84" rx="3" fill="white"/>
+</svg>
