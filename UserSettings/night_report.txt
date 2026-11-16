@@ -1,0 +1,36 @@
+SETUP ok
+STAGE1
+Teacher_A loc=CycleRoom sprite=Без названия5_20261109142703_0 on=True pos=(-3.20, -2.29, 0.00)
+Teacher_B loc=CycleRoom sprite=Без названия5_20261109142658_0 on=True pos=(0.40, -2.29, 0.00)
+Teacher_G loc=Office413 sprite=Без названия5_20261109232530_1 on=True pos=(0.00, 0.00, 0.00)
+Teacher_V loc=CycleRoom sprite=Без названия5_20261109142834_0 on=True pos=(0.09, -2.29, 0.00)
+STAGE2 moved=True gStayed=True gRan=True
+Teacher_G Office413/Idle > Office413/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs1/Idle > Stairs1/Moving > PassageLeft/Idle > PassageLeft/Moving
+Teacher_A CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Elevator4/Idle > Elevator4/Moving > Corridor2F/Idle > Corridor2F/Moving > Stairs2/Idle > Stairs2/Moving
+Teacher_V CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs2/Idle > Stairs2/Moving > Corridor2F/Idle > Corridor2F/Moving > Elevator4/Idle
+Teacher_B CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs2/Idle > Stairs2/Moving > Corridor2F/Idle > Corridor2F/Moving > Elevator4/Idle > Elevator4/Moving
+STAGE3 shadow=True
+Teacher_B CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs1/Idle
+Teacher_G Office413/Idle
+Teacher_A CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs2/Idle
+Teacher_V CycleRoom/Idle > CycleRoom/Moving > Corridor4F/Idle > Corridor4F/Moving > Stairs1/Idle
+STAGE3 doubleApproach=False
+STAGE4 nothing leftDoor=True state=left jumpscare=False
+STAGE4 chat state=Playing
+STAGE5 afterButton=GameOver
+STAGE5 retry state=Playing night=1
+retry Teacher_A CycleRoom
+retry Teacher_B CycleRoom
+retry Teacher_G Office413
+retry Teacher_V CycleRoom
+STAGE6a
+snap Teacher_A Corridor4F (0.00, -3.46, 0.00)
+snap Teacher_B OfficeEntrance (0.00, -3.46, 0.00)
+snap Teacher_G Office413 (0.00, 0.00, 0.00)
+snap Teacher_V Corridor2F (0.00, -3.46, 0.00)
+STAGE6b
+snap Teacher_A Stairs2 (0.00, -3.46, 0.00)
+snap Teacher_B PassageLeft (0.00, -3.46, 0.00)
+snap Teacher_G Office413 (0.00, 0.00, 0.00)
+snap Teacher_V Corridor4F (0.00, -3.46, 0.00)
+CLEANUP ok

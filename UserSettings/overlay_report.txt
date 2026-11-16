@@ -1,0 +1,11 @@
+Appearance_Leiko entries 12
+Appearance_Shapovalov entries 12
+Appearance_Prutkina entries 12
+MISSING SPRITE 114758 for Appearance_Kisluk
+MISSING SPRITE 114758 for Appearance_Kisluk
+MISSING SPRITE 114758 for Appearance_Kisluk
+Appearance_Kisluk entries 9
+Teacher_V at CycleRoom order 23 layer -1051376647 pos (0.00, -0.22, 0.00)
+Teacher_A at CycleRoom order 21 layer -1051376647 pos (0.00, -0.22, 0.00)
+Teacher_G at Office413  order 34 layer -1051376647 pos (0.00, 0.00, 0.00)
+Teacher_B at CycleRoom order 22 layer -1051376647 pos (0.00, -0.22, 0.00)

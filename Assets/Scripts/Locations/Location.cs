@@ -41,6 +41,11 @@ public class Location : MonoBehaviour
     [SerializeField] private List<Location> neighbors = new();
     [SerializeField] private List<SpawnPoint> spawnPoints = new();
 
+    [Header("Появление преподавателя")]
+    [Tooltip("Точка на полу, где появляется спрайт преподавателя. Если пусто, берётся центр объекта.")]
+    [SerializeField] private Transform presenceAnchor;
+
+    public Transform PresenceAnchor => presenceAnchor != null ? presenceAnchor : transform;
     public LocationId Id => id;
     public string DisplayName => displayName;
     public IReadOnlyList<Location> Neighbors => neighbors;
@@ -75,5 +80,17 @@ public class Location : MonoBehaviour
             if (s.Point != null)
                 Gizmos.DrawWireSphere(s.Point.position, 0.2f);
         }
+    }
+
+    //Где показать преподавателя: на спавн-точке, если она есть, иначе в точке появления.
+    public Vector3 GetPresencePosition(SpawnLetter letter)
+    {
+        foreach (var s in spawnPoints)
+        {
+            if (s.Letter == letter && s.Point != null)
+                return s.Point.position;
+        }
+
+        return PresenceAnchor.position;
     }
 }

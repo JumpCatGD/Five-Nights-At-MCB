@@ -17,5 +17,11 @@ MonoBehaviour:
   secondsPerGameHour: 60
   hoursPerNight: 6
   randomSeed: 0
+  aggressionByNight: 0300000006000000090000000c0000000f00000012000000
+  moveDecisionInterval: 5
+  travelTimePerRoom: 2
+  doorWaitSeconds: 3
+  cameraNeglectSeconds: 30
+  watcherSpeedMultiplier: 2
   menuSceneName: Menu
   nightSceneName: Night
