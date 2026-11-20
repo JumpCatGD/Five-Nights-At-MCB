@@ -105,6 +105,12 @@ public class GameManager : MonoBehaviour
         StartNight(NightNumber + 1);
     }
 
+    public void RetryNight()
+    {
+        // Повтор той же ночи с тем же номером (FR-04)
+        StartNight(NightNumber);
+    }
+
     public void TriggerJumpscare()
     {
         if (State == GameState.Playing)
