@@ -1,26 +1,51 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "GameSettings", menuName = "Scriptable Objects/GameSettings")]
+[CreateAssetMenu(fileName = "GameSettings", menuName = "Game/Game Settings")]
 public class GameSettings : ScriptableObject
 {
-    [Header("НОЧИ (6 ночей)")]
+    [Header("Ночи (FR-03)")]
     [Min(1)] public int totalNights = 6;
     [Min(1)] public int startingNight = 1;
 
-    [Header("Время")]
-    [Tooltip("Реальных секунд на один игровой час. По ТЗ: 60–90. Для быстрой отладки можно временно поставить 5, но перед сборкой вернуть.")]
+    [Header("Время (FR-01)")]
     [Min(1f)] public float secondsPerGameHour = 60f;
-
-    [Tooltip("Игровых часов в ночи: 00:00 -> 06:00 = 6")]
     [Min(1)] public int hoursPerNight = 6;
 
-    [Header("Случайность")]
-    [Tooltip("0 = каждый запуск случайный. Любое другое число даёт воспроизводимое поведение противников для тестов баланса.")]
+    [Header("Случайность (NFR-03)")]
     public int randomSeed = 0;
+
+    [Header("Противники: агрессия (FR-05)")]
+    [Tooltip("Индекс 0 = ночь 1. Значения от 0 до 20. Баланс временный.")]
+    public int[] aggressionByNight = { 3, 6, 9, 12, 15, 18 };
+
+    [Tooltip("Реальных секунд между решениями о ходе")]
+    [Min(0.1f)] public float moveDecisionInterval = 5f;
+
+    [Tooltip("Реальных секунд на переход в соседнюю локацию")]
+    [Min(0.1f)] public float travelTimePerRoom = 2f;
+
+    [Tooltip("Сколько секунд преподаватель стоит у двери перед атакой")]
+    [Min(0f)] public float doorWaitSeconds = 3f;
+
+    [Header("Преподаватель Г (FR-10)")]
+    [Tooltip("Сколько секунд без просмотра камеры 413 до начала побега")]
+    [Min(1f)] public float cameraNeglectSeconds = 30f;
+
+    [Tooltip("Во сколько раз Г бегает быстрее обычного шага")]
+    [Min(1f)] public float watcherSpeedMultiplier = 2f;
 
     [Header("Сцены")]
     public string menuSceneName = "Menu";
     public string nightSceneName = "Night";
+
+    //Агрессия для номера ночи, в диапазоне 0–20.
+    public int GetAggression(int nightNumber)
+    {
+        if (aggressionByNight == null || aggressionByNight.Length == 0) return 0;
+
+        int index = Mathf.Clamp(nightNumber - 1, 0, aggressionByNight.Length - 1);
+        return Mathf.Clamp(aggressionByNight[index], 0, 20);
+    }
 
     private void OnValidate()
     {

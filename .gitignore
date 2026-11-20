@@ -5,3 +5,11 @@ Build/
 Logs/
 bin/
 .vs/
+
+# Visual Studio
+*.csproj
+*.sln
+*.slnx
+
+# Unity
+UserSettings/
