@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\Cameras\EdgeCameraPan.cs" />
     <Compile Include="Assets\Scripts\Cameras\CameraViewSwitcher.cs" />
     <Compile Include="Assets\Scripts\Debug\GameDebugHud.cs" />
+    <Compile Include="Assets\Scripts\UI\MainMenuUI.cs" />
     <Compile Include="Assets\Scripts\Core\GameSettings.cs" />
     <Compile Include="Assets\Scripts\Cameras\CameraFlashlightHold.cs" />
     <Compile Include="Assets\Scripts\Office\LaptopOpen.cs" />
