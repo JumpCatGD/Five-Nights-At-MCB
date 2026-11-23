@@ -248,18 +248,14 @@ MonoBehaviour:
   spawnLetter: 1
   startLocation: 0
   isWatcher: 0
+  route: 0000000007000000060000000500000008000000
+  jumpscare: {fileID: 739070024681142431, guid: eaacf8fd93609844fb094f6787976234, type: 3}
+  jumpscareSound: {fileID: 0}
+  doorPeek: {fileID: 21300000, guid: 8d2f0b5c3e7a4f9b0c1d2e3f4a5b6c7d, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
   approaches: {fileID: 1179448905}
   playerSource: {fileID: 510525583}
-  route:
-  - 0
-  - 7
-  - 6
-  - 5
-  - 8
-  jumpscare: {fileID: 739070024681142431, guid: eaacf8fd93609844fb094f6787976234, type: 3}
-  doorPeek: {fileID: 21300000, guid: 8d2f0b5c3e7a4f9b0c1d2e3f4a5b6c7d, type: 3}
 --- !u!212 &162719358
 SpriteRenderer:
   serializedVersion: 2
@@ -402,18 +398,14 @@ MonoBehaviour:
   spawnLetter: 2
   startLocation: 0
   isWatcher: 0
+  route: 00000000070000000b0000000100000008000000
+  jumpscare: {fileID: 3974276702734929109, guid: 4f30ca38c9f4ff744a2a200ceb580915, type: 3}
+  jumpscareSound: {fileID: 0}
+  doorPeek: {fileID: 21300000, guid: 7c1e9a4b2d6f4e8a9b0c1d2e3f4a5b6c, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
   approaches: {fileID: 1179448905}
   playerSource: {fileID: 510525583}
-  route:
-  - 0
-  - 7
-  - 11
-  - 1
-  - 8
-  jumpscare: {fileID: 3974276702734929109, guid: 4f30ca38c9f4ff744a2a200ceb580915, type: 3}
-  doorPeek: {fileID: 21300000, guid: 7c1e9a4b2d6f4e8a9b0c1d2e3f4a5b6c, type: 3}
 --- !u!212 &220132886
 SpriteRenderer:
   serializedVersion: 2
@@ -673,18 +665,14 @@ MonoBehaviour:
   spawnLetter: 0
   startLocation: 0
   isWatcher: 0
+  route: 0000000007000000030000000100000008000000
+  jumpscare: {fileID: 3594737993668847768, guid: 82adbb15283ddcd459195e8631ff2c18, type: 3}
+  jumpscareSound: {fileID: 0}
+  doorPeek: {fileID: 21300000, guid: 9e3a1c6d4f8b4a0c1d2e3f4a5b6c7d8e, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
   approaches: {fileID: 1179448905}
   playerSource: {fileID: 510525583}
-  route:
-  - 0
-  - 7
-  - 3
-  - 1
-  - 8
-  jumpscare: {fileID: 3594737993668847768, guid: 82adbb15283ddcd459195e8631ff2c18, type: 3}
-  doorPeek: {fileID: 21300000, guid: 9e3a1c6d4f8b4a0c1d2e3f4a5b6c7d8e, type: 3}
 --- !u!212 &422882350
 SpriteRenderer:
   serializedVersion: 2
@@ -933,6 +921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatusStub
   tabletOpen: 0
   flashlightOn: 0
+  doorLightOn: 0
   chatOpen: 0
   viewedCamera: 0
 --- !u!4 &510525584
@@ -1000,7 +989,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -1084,7 +1073,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1461811041}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &554014130
@@ -1855,6 +1845,7 @@ GameObject:
   m_Component:
   - component: {fileID: 834618276}
   - component: {fileID: 834618275}
+  - component: {fileID: 834618278}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1875,6 +1866,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
+  defaultJumpscareSound: {fileID: 0}
+  jumpscareVolume: 1
 --- !u!4 &834618276
 Transform:
   m_ObjectHideFlags: 0
@@ -1890,6 +1883,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &834618278
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834618274}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &888798710
 GameObject:
   m_ObjectHideFlags: 0
@@ -2680,6 +2770,55 @@ Transform:
   - {fileID: 134600736}
   m_Father: {fileID: 1413900604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1461811040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1461811041}
+  - component: {fileID: 1461811042}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1461811041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461811040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 519420032}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1461811042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461811040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 62375ab3e79a66c44bf66a3a86ccb93a, type: 2}
 --- !u!1 &1547655982
 GameObject:
   m_ObjectHideFlags: 0
@@ -3085,19 +3224,14 @@ MonoBehaviour:
   spawnLetter: 3
   startLocation: 10
   isWatcher: 1
+  route: 0a0000000700000004000000020000000100000008000000
+  jumpscare: {fileID: 6900256364726767626, guid: afd71fd25696d2f47b5ca395f5e96591, type: 3}
+  jumpscareSound: {fileID: 0}
+  doorPeek: {fileID: 21300000, guid: af4b2d7e5a9c4b1d2e3f4a5b6c7d8e9f, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
   approaches: {fileID: 1179448905}
   playerSource: {fileID: 510525583}
-  route:
-  - 10
-  - 7
-  - 4
-  - 2
-  - 1
-  - 8
-  jumpscare: {fileID: 6900256364726767626, guid: afd71fd25696d2f47b5ca395f5e96591, type: 3}
-  doorPeek: {fileID: 21300000, guid: af4b2d7e5a9c4b1d2e3f4a5b6c7d8e9f, type: 3}
 --- !u!212 &1909379688
 SpriteRenderer:
   serializedVersion: 2
