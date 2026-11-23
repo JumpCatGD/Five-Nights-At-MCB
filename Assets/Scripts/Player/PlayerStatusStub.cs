@@ -28,6 +28,14 @@ public class PlayerStatusStub : MonoBehaviour, IPlayerStatus
     public bool IsFlashlightOn => flashlightOn;
     public bool IsChatOpen => chatOpen;
 
+    public void SetMonitor(bool open, LocationId camera)
+    {
+        tabletOpen = open;
+        viewedCamera = camera;
+        if (open)
+            lastViewed[camera] = Time.time;
+    }
+
     private void Start()
     {
         startTime = Time.time;

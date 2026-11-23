@@ -34,6 +34,15 @@ public class Teacher : MonoBehaviour
     public TeacherState State { get; private set; } = TeacherState.Idle;
     public Location Current { get; private set; }
 
+    // Камеры кабинета показывают только тех, кто стоит в открытой комнате.
+    public void SetVisibleOnMonitor(bool visible)
+    {
+        if (sprite == null) sprite = GetComponent<SpriteRenderer>();
+        if (sprite == null) return;
+
+        sprite.enabled = visible && State != TeacherState.Moving;
+    }
+
     private IPlayerStatus player;
     private System.Random rng;
     private Location cameFrom;

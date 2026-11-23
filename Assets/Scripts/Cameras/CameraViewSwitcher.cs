@@ -28,6 +28,12 @@ public class CameraViewSwitcher : MonoBehaviour
             hasOfficeCameraPosition = true;
         }
 
+        if (NightCameraFeed.Instance != null)
+        {
+            spriteRenderer.enabled = false;
+            return;
+        }
+
         currentIndex = 0;
         ShowCurrentCamera();
     }
@@ -45,7 +51,19 @@ public class CameraViewSwitcher : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || cameraSprites == null || cameraSprites.Length == 0)
+        if (keyboard == null)
+            return;
+
+        if (NightCameraFeed.Instance != null && NightCameraFeed.Instance.IsReady)
+        {
+            if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)
+                NightCameraFeed.Instance.Step(-1);
+            else if (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame)
+                NightCameraFeed.Instance.Step(1);
+            return;
+        }
+
+        if (cameraSprites == null || cameraSprites.Length == 0)
             return;
 
         if (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)

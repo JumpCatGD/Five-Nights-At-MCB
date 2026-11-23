@@ -21,9 +21,11 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
         if (officeRenderer == null || cameraPlaceholder.activeSelf)
             return;
 
+        NightCameraFeed.Ensure();
         cameraPlaceholder.SetActive(true);
         officeRenderer.enabled = false;
         laptop.SetActive(false);
+        NightCameraFeed.Instance.Open();
     }
 
     public void CloseCameras()
@@ -35,6 +37,9 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
         SpriteRenderer officeRenderer = mainOffice.GetComponent<SpriteRenderer>();
         if (officeRenderer == null)
             return;
+
+        if (NightCameraFeed.Instance != null)
+            NightCameraFeed.Instance.Close();
 
         officeRenderer.enabled = true;
         laptop.SetActive(true);
