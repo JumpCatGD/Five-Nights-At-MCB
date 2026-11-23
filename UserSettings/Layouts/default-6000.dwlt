@@ -192,8 +192,8 @@ MonoBehaviour:
     y: 0
     width: 246
     height: 542
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
@@ -273,8 +273,8 @@ MonoBehaviour:
     y: 0
     width: 394
     height: 926
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 19}
   m_Panes:
   - {fileID: 19}
@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 43
+    y: 0
     width: 1710
     height: 36
   m_SerializedDataModeController:
@@ -581,8 +581,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 246
-    y: 79
+    x: 247
+    y: 24
     width: 1068
     height: 516
   m_SerializedDataModeController:
@@ -1237,7 +1237,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79
+    y: 24
     width: 245
     height: 516
   m_SerializedDataModeController:
@@ -1411,7 +1411,7 @@ MonoBehaviour:
       y: 21
       width: 1068
       height: 495
-    m_Scale: {x: 0.4583333, y: 0.45833334}
+    m_Scale: {x: 0.45833334, y: 0.45833334}
     m_Translation: {x: 534, y: 247.5}
     m_MarginLeft: 0
     m_MarginRight: 0
@@ -1509,7 +1509,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 621
+    y: 566
     width: 1315
     height: 358
   m_SerializedDataModeController:
@@ -1560,12 +1560,8 @@ MonoBehaviour:
       m_Data: 51222
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51138
-    - m_Data: 51140
-    - m_Data: 51250
-    - m_Data: 53092
-    - m_Data: 1000000000
-    - m_Data: 2147483647
+    - m_Data: 51186
+    - m_Data: 51188
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1598,10 +1594,8 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51138
-    - m_Data: 51140
-    - m_Data: 1000000000
-    - m_Data: 2147483647
+    - m_Data: 51186
+    - m_Data: 51188
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1724,8 +1718,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1316
-    y: 79
+    x: 1317
+    y: 24
     width: 393
     height: 900
   m_SerializedDataModeController:

@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Debug\Day2DebugHud.cs" />
+    <Compile Include="Assets\Scripts\UI\WinScreenUI.cs" />
     <Compile Include="Assets\Scripts\Locations\Location.cs" />
     <Compile Include="Assets\Scripts\Cameras\EdgeCameraPan.cs" />
     <Compile Include="Assets\Scripts\Enemies\Teacher.cs" />
