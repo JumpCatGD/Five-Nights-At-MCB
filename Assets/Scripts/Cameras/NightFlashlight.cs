@@ -7,6 +7,7 @@ public class NightFlashlight : MonoBehaviour
     [SerializeField] private SpriteMask beam;
     [SerializeField] private SpriteRenderer darkness;
     [SerializeField] private Sprite beamSprite;
+    [SerializeField] private Rect activationArea = new Rect(0.3f, 0.25f, 0.4f, 0.5f);
 
     private PlayerStatusStub player;
 
@@ -41,7 +42,9 @@ public class NightFlashlight : MonoBehaviour
         if (darkness == null || !darkness.gameObject.activeInHierarchy)
             return;
 
-        bool on = Mouse.current != null && Mouse.current.leftButton.isPressed;
+        bool on = (GameManager.Instance == null || GameManager.Instance.State == GameState.Playing)
+            && (BatteryEnergy.Instance == null || BatteryEnergy.Instance.HasPower)
+            && FlashlightInput.IsHeldIn(activationArea, FlashlightInput.CenterArea);
         if (beam != null)
         {
             beam.enabled = on;

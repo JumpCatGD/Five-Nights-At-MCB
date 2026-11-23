@@ -16,6 +16,8 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
     {
         if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
             return;
+        if (BatteryEnergy.Instance != null && !BatteryEnergy.Instance.HasPower)
+            return;
 
         if (cameraPlaceholder == null || mainOffice == null || laptop == null)
             return;

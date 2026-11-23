@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 // Преподаватель в проёме кабинета рисуется в правой двери офиса.
@@ -14,6 +13,7 @@ public class OfficeDoorPeek : MonoBehaviour
     SpriteRenderer beam;
     SpriteRenderer screamer;
     SpriteRenderer officeFlash;
+    [SerializeField] private Rect doorLightArea = new Rect(0.65f, 0.2f, 0.3f, 0.6f);
     Transform flashlightHome;
     Vector3 flashlightHomeScale;
     Color flashlightColor;
@@ -77,9 +77,7 @@ public class OfficeDoorPeek : MonoBehaviour
         SpriteRenderer office = officeObject != null ? officeObject.GetComponent<SpriteRenderer>() : null;
         bool show = office != null && office.enabled && office.sprite != null;
 
-        bool doorLight = show
-            && Mouse.current != null
-            && Mouse.current.leftButton.isPressed;
+        bool doorLight = show && FlashlightInput.IsHeldIn(doorLightArea, FlashlightInput.DoorArea);
         if (player != null && !doorLight)
             player.SetDoorLight(false);
 

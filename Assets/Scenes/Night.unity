@@ -2617,6 +2617,7 @@ MonoBehaviour:
   beam: {fileID: 134600737}
   darkness: {fileID: 828697375}
   beamSprite: {fileID: 2558674366271838038, guid: d9531cef6164e3e458b1dc48836c1b84, type: 3}
+  activationArea: {x: 0.3, y: 0.25, width: 0.4, height: 0.5}
 --- !u!1 &1442927226
 GameObject:
   m_ObjectHideFlags: 0

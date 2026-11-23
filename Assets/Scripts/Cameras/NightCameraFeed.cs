@@ -10,16 +10,16 @@ public class NightCameraFeed : MonoBehaviour
     static readonly LocationId[] Cameras =
     {
         LocationId.CycleRoom,
-        LocationId.PassageRight,
-        LocationId.PassageLeft,
-        LocationId.Elevator4,
-        LocationId.Corridor2F,
-        LocationId.Corridor4F,
-        LocationId.OfficeEntrance,
         LocationId.Office413,
+        LocationId.Corridor4F,
+        LocationId.PassageRight,
+        LocationId.Stairs3,
+        LocationId.Elevator4,
         LocationId.Stairs2,
         LocationId.Stairs1,
-        LocationId.Stairs3
+        LocationId.Corridor2F,
+        LocationId.PassageLeft,
+        LocationId.OfficeEntrance,
     };
 
     readonly Dictionary<LocationId, Location> locations = new();
@@ -40,6 +40,7 @@ public class NightCameraFeed : MonoBehaviour
     RoomPose shifted;
 
     public bool IsReady => ready;
+    public int CurrentIndex => index;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void StartWithOffice()
@@ -156,6 +157,16 @@ public class NightCameraFeed : MonoBehaviour
     {
         index = (index + delta) % Cameras.Length;
         if (index < 0) index += Cameras.Length;
+        if (open && ready)
+            ShowCurrent();
+    }
+
+    public void Select(int cameraIndex)
+    {
+        if (cameraIndex < 0 || cameraIndex >= Cameras.Length)
+            return;
+
+        index = cameraIndex;
         if (open && ready)
             ShowCurrent();
     }
