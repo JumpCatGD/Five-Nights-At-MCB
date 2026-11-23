@@ -1151,9 +1151,9 @@ SpriteRenderer:
   m_SelectedEditorRenderState: 0
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingLayerID: 1371877579
+  m_SortingLayer: 6
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2558674366271838038, guid: d9531cef6164e3e458b1dc48836c1b84, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.3}
@@ -1438,9 +1438,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingLayerID: -1117522861
+  m_SortingLayer: 7
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4762885172557977623, guid: 43aa94998e592c2458e1735fed947fa1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

@@ -25,9 +25,19 @@ public class NightCameraFeed : MonoBehaviour
     readonly Dictionary<LocationId, Location> locations = new();
     readonly List<Teacher> teachers = new();
 
+    struct RoomPose
+    {
+        public Transform Transform;
+        public Vector3 LocalPosition;
+        public Quaternion LocalRotation;
+        public Vector3 LocalScale;
+        public bool Saved;
+    }
+
     int index;
     bool open;
     bool ready;
+    RoomPose shifted;
 
     public bool IsReady => ready;
 
@@ -83,10 +93,38 @@ public class NightCameraFeed : MonoBehaviour
         if (!ready) return;
 
         LocationId viewed = Cameras[index];
+        SpriteRenderer office = null;
+        int doorSlot = 0;
         foreach (Teacher teacher in teachers)
         {
             if (teacher == null) continue;
-            bool here = open && teacher.Current != null && teacher.Current.Id == viewed;
+
+            if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
+            {
+                teacher.SetVisibleOnMonitor(false);
+                continue;
+            }
+
+            if (!open && teacher.IsInDoor)
+            {
+                if (office == null)
+                {
+                    GameObject officeObject = GameObject.Find("main_office");
+                    office = officeObject != null ? officeObject.GetComponent<SpriteRenderer>() : null;
+                }
+
+                if (office != null && office.enabled)
+                {
+                    teacher.ShowInOfficeDoor(office, doorSlot);
+                    doorSlot++;
+                    continue;
+                }
+            }
+
+            bool here = open
+                && !teacher.IsInDoor
+                && teacher.Current != null
+                && teacher.Current.Id == viewed;
             teacher.SetVisibleOnMonitor(here);
         }
     }
@@ -105,6 +143,7 @@ public class NightCameraFeed : MonoBehaviour
         open = false;
         if (!ready) return;
 
+        RestoreRoom();
         foreach (Location location in locations.Values)
             SetRoomVisible(location, false);
 
@@ -146,6 +185,8 @@ public class NightCameraFeed : MonoBehaviour
 
     void ShowCurrent()
     {
+        RestoreRoom();
+
         LocationId id = Cameras[index];
         foreach (var pair in locations)
             SetRoomVisible(pair.Value, pair.Key == id);
@@ -153,11 +194,63 @@ public class NightCameraFeed : MonoBehaviour
         if (!locations.TryGetValue(id, out Location room))
             return;
 
+        FitToOldMonitor(room);
         Frame(room);
+        MatchTeachers();
 
         var player = FindAnyObjectByType<PlayerStatusStub>();
         if (player != null)
             player.SetMonitor(true, id);
+    }
+
+    // Старый экран камер был уменьшенным спрайтом на CameraView.
+    // Кадр ночи ставится в тот же прямоугольник, чтобы масштаб экрана не разъезжался.
+    void FitToOldMonitor(Location room)
+    {
+        CameraViewSwitcher monitor = FindAnyObjectByType<CameraViewSwitcher>();
+        if (monitor == null)
+            return;
+
+        Transform roomTransform = room.transform;
+        shifted = new RoomPose
+        {
+            Transform = roomTransform,
+            LocalPosition = roomTransform.localPosition,
+            LocalRotation = roomTransform.localRotation,
+            LocalScale = roomTransform.localScale,
+            Saved = true
+        };
+
+        Transform view = monitor.transform;
+        roomTransform.SetPositionAndRotation(view.position, view.rotation);
+
+        Vector3 parentScale = roomTransform.parent != null ? roomTransform.parent.lossyScale : Vector3.one;
+        Vector3 viewScale = view.lossyScale;
+        roomTransform.localScale = new Vector3(
+            viewScale.x / (Mathf.Abs(parentScale.x) < 0.0001f ? 1f : parentScale.x),
+            viewScale.y / (Mathf.Abs(parentScale.y) < 0.0001f ? 1f : parentScale.y),
+            viewScale.z / (Mathf.Abs(parentScale.z) < 0.0001f ? 1f : parentScale.z));
+    }
+
+    void RestoreRoom()
+    {
+        if (!shifted.Saved || shifted.Transform == null)
+            return;
+
+        shifted.Transform.localPosition = shifted.LocalPosition;
+        shifted.Transform.localRotation = shifted.LocalRotation;
+        shifted.Transform.localScale = shifted.LocalScale;
+        shifted.Saved = false;
+        MatchTeachers();
+    }
+
+    void MatchTeachers()
+    {
+        foreach (Teacher teacher in teachers)
+        {
+            if (teacher != null)
+                teacher.MatchOverlay();
+        }
     }
 
     static void SetRoomVisible(Location location, bool visible)

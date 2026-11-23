@@ -9,8 +9,10 @@ public class ApproachController : MonoBehaviour
     [Tooltip("Подходы к кабинету: PassageLeft, PassageRight, OfficeEntrance")]
     [SerializeField] private List<Location> approaches = new();
 
-    // Какой преподаватель сейчас занимает (или резервирует) подход
-    private readonly Dictionary<Location, Teacher> occupied = new();
+    const int MaxTeachersOnLocation = 2;
+
+    // Кто сейчас занимает подход. На одной локации могут стоять двое.
+    private readonly Dictionary<Location, List<Teacher>> occupied = new();
 
     //Преподаватель перешёл в локацию рядом с подходом или в сам подход.
     public event Action<Teacher, Location> TeacherNearApproach;
@@ -19,22 +21,33 @@ public class ApproachController : MonoBehaviour
 
     public bool IsOccupied(Location loc) => loc != null && occupied.ContainsKey(loc);
 
-    //Занять подход. Возвращает false, если его уже занял другой преподаватель
+    //Занять подход. На одной локации помещаются двое, третий ждёт.
     public bool TryOccupy(Location loc, Teacher teacher)
     {
         if (!IsApproach(loc)) return true;
 
-        if (occupied.TryGetValue(loc, out var holder) && holder != teacher)
-            return false;
+        if (!occupied.TryGetValue(loc, out List<Teacher> holders))
+        {
+            holders = new List<Teacher>();
+            occupied[loc] = holders;
+        }
 
-        occupied[loc] = teacher;
+        holders.RemoveAll(item => item == null);
+        if (holders.Contains(teacher)) return true;
+        if (holders.Count >= MaxTeachersOnLocation) return false;
+
+        holders.Add(teacher);
         return true;
     }
 
     //Освободить подход, если он принадлежит этому преподавателю
     public void Release(Location loc, Teacher teacher)
     {
-        if (loc != null && occupied.TryGetValue(loc, out var holder) && holder == teacher)
+        if (loc == null || !occupied.TryGetValue(loc, out List<Teacher> holders))
+            return;
+
+        holders.Remove(teacher);
+        if (holders.Count == 0)
             occupied.Remove(loc);
     }
 
@@ -44,11 +57,11 @@ public class ApproachController : MonoBehaviour
         var mine = new List<Location>();
         foreach (var pair in occupied)
         {
-            if (pair.Value == teacher) mine.Add(pair.Key);
+            if (pair.Value.Contains(teacher)) mine.Add(pair.Key);
         }
 
         foreach (var loc in mine)
-            occupied.Remove(loc);
+            Release(loc, teacher);
     }
 
     //Вызывается, когда преподаватель появился в локации

@@ -7,6 +7,7 @@ public interface IPlayerStatus
 {
     bool IsTabletOpen { get; }
     bool IsFlashlightOn { get; }
+    bool IsDoorLightOn { get; }
     bool IsChatOpen { get; }
     float SecondsSinceCameraViewed(LocationId camera);
 }
@@ -17,6 +18,7 @@ public class PlayerStatusStub : MonoBehaviour, IPlayerStatus
     [Header("Ручное управление (только для теста)")]
     [SerializeField] private bool tabletOpen;
     [SerializeField] private bool flashlightOn;
+    [SerializeField] private bool doorLightOn;
     [SerializeField] private bool chatOpen;
     [Tooltip("За какой камерой сейчас следит игрок, пока открыт планшет")]
     [SerializeField] private LocationId viewedCamera = LocationId.CycleRoom;
@@ -26,7 +28,18 @@ public class PlayerStatusStub : MonoBehaviour, IPlayerStatus
 
     public bool IsTabletOpen => tabletOpen;
     public bool IsFlashlightOn => flashlightOn;
+    public bool IsDoorLightOn => doorLightOn;
     public bool IsChatOpen => chatOpen;
+
+    public void SetFlashlight(bool on)
+    {
+        flashlightOn = on;
+    }
+
+    public void SetDoorLight(bool on)
+    {
+        doorLightOn = on;
+    }
 
     public void SetMonitor(bool open, LocationId camera)
     {
