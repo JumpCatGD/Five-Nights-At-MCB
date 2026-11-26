@@ -57,6 +57,7 @@
     <Compile Include="Assets\Scripts\Cameras\CameraUiSelection.cs" />
     <Compile Include="Assets\Scripts\Cameras\NightCameraFeed.cs" />
     <Compile Include="Assets\Scripts\Cameras\NightFlashlight.cs" />
+    <Compile Include="Assets\Scripts\Office\TVClickTrigger.cs" />
     <Compile Include="Assets\Scripts\Player\BatteryEnergy.cs" />
     <Compile Include="Assets\Scripts\Cameras\CameraViewSwitcher.cs" />
     <Compile Include="Assets\Scripts\Cameras\FlashlightInput.cs" />

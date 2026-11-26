@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\cameras\\monitorbuttonhover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cameras\\monitorbuttonhover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\cameras\\nightcamerafeed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\cameras\\nightcamerafeed.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\office\\tvclicktrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\office\\tvclicktrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\ui\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\mainmenuui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\office\\togglecams.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\office\\togglecams.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\arr\\desktop\\five-nights-at-mcb\\assets\\scripts\\ui\\menubuttunstyle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -23,6 +39,58 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "NightCameraFeed.cs",
+              "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Cameras\\NightCameraFeed.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Cameras\\NightCameraFeed.cs",
+              "ToolTip": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Cameras\\NightCameraFeed.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Cameras\\NightCameraFeed.cs",
+              "ViewState": "AgIAAAsBAAAAAAAAAADwvywBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T20:46:55.764Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MonitorButtonHover.cs",
+              "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Cameras\\MonitorButtonHover.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Cameras\\MonitorButtonHover.cs",
+              "ToolTip": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Cameras\\MonitorButtonHover.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Cameras\\MonitorButtonHover.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T20:46:23.448Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ToggleCams.cs",
+              "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Office\\ToggleCams.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Office\\ToggleCams.cs",
+              "ToolTip": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Office\\ToggleCams.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Office\\ToggleCams.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T20:39:58.62Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TVClickTrigger.cs",
+              "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Office\\TVClickTrigger.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Office\\TVClickTrigger.cs",
+              "ToolTip": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\Office\\TVClickTrigger.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Office\\TVClickTrigger.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T20:38:48.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "MenuButtunStyle.cs",
               "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\UI\\MenuButtunStyle.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\MenuButtunStyle.cs",
@@ -30,20 +98,19 @@
               "RelativeToolTip": "Assets\\Scripts\\UI\\MenuButtunStyle.cs",
               "ViewState": "AgIAACMAAAAAAAAAAAAAwD4AAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T22:35:02.76Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-26T20:36:06.446Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "MainMenuUI.cs",
               "DocumentMoniker": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\UI\\MainMenuUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\MainMenuUI.cs",
               "ToolTip": "C:\\Users\\arr\\Desktop\\Five-Nights-At-MCB\\Assets\\Scripts\\UI\\MainMenuUI.cs",
               "RelativeToolTip": "Assets\\Scripts\\UI\\MainMenuUI.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T21:17:41.297Z",
+              "WhenOpened": "2026-11-26T20:36:06.736Z",
               "EditorCaption": ""
             }
           ]
