@@ -342,7 +342,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 20, y: -20}
+  m_AnchoredPosition: {x: 1588.6, y: -43}
   m_SizeDelta: {x: 240, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &492003822
@@ -431,7 +431,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -0.037490845, w: 0}
+  m_margin: {x: 0, y: 0, z: 36.83519, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1075,14 +1075,14 @@ MonoBehaviour:
   cameraSprites:
   - {fileID: -6460058152926746848, guid: 4d1ea2aa31579634d8a1798ec5bd55ff, type: 3}
   - {fileID: -1862189501470510755, guid: b231c6a8ca658f141ad9e8bc66395c17, type: 3}
-  - {fileID: -2180146754148208376, guid: fd5629f7412dfd7478c83d4f4ec7e598, type: 3}
-  - {fileID: 7092481464455895908, guid: 52ddb1619353bfe49b3d36aec99ed95b, type: 3}
-  - {fileID: 5667654300240359217, guid: bd5a700f3e73c2b43ad1153541082c11, type: 3}
   - {fileID: 2496675834751320340, guid: 294664e2801568c479e2971dd1100fce, type: 3}
-  - {fileID: 5399860843126837220, guid: 1474254eb7abd7641af247a66a6321da, type: 3}
-  - {fileID: 8916447827281831318, guid: 523f6c39edccc2d429453e32d93d01e0, type: 3}
-  - {fileID: 6149944558465839744, guid: 519ded46345a4374f912cf8edfb6564c, type: 3}
+  - {fileID: 7092481464455895908, guid: 52ddb1619353bfe49b3d36aec99ed95b, type: 3}
   - {fileID: 8033163056289396375, guid: 062377654c249a7408ab1e7bb9064cf9, type: 3}
+  - {fileID: 8916447827281831318, guid: 523f6c39edccc2d429453e32d93d01e0, type: 3}
+  - {fileID: 5399860843126837220, guid: 1474254eb7abd7641af247a66a6321da, type: 3}
+  - {fileID: 5667654300240359217, guid: bd5a700f3e73c2b43ad1153541082c11, type: 3}
+  - {fileID: -2180146754148208376, guid: fd5629f7412dfd7478c83d4f4ec7e598, type: 3}
+  - {fileID: 6149944558465839744, guid: 519ded46345a4374f912cf8edfb6564c, type: 3}
   - {fileID: 3570844275780387139, guid: d6f9483d78045324f97b623227124f9d, type: 3}
 --- !u!114 &1278318568
 MonoBehaviour:
@@ -1108,6 +1108,7 @@ MonoBehaviour:
   beamRadius: 0.25
   beamSoftness: 0.2
   officePan: {fileID: 0}
+  doorBeamSize: {x: 0.12, y: 0.26}
 --- !u!114 &1278318569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1118,12 +1119,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f15437ee48a248e3a4b37c897e67c85b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraUiSelection
   camUi: {fileID: 1988072090}
   camIndicator: {fileID: 1194141059}
   cameraSwitcher: {fileID: 1278318567}
-  doorBeamSize: {x: 0.12, y: 0.26}
 --- !u!1 &1637985450
 GameObject:
   m_ObjectHideFlags: 0
@@ -1597,7 +1597,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 20, y: -90}
+  m_AnchoredPosition: {x: 1588.5, y: -113}
   m_SizeDelta: {x: 240, y: 87.7537}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1927001002
@@ -1648,7 +1648,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4c148f99e854f2483a739222264a49c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatteryEnergy
   cameraDrainPerSecond: 0.1
   flashlightDrainPerSecond: 0.4
@@ -1684,7 +1684,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.077599145, y: -0.0028272262, z: 0}
-  m_LocalScale: {x: 1.0504706, y: 1.0429319, z: 1}
+  m_LocalScale: {x: 1.01, y: 1.01, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1278318564}
