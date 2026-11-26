@@ -27,6 +27,9 @@ public class Teacher : MonoBehaviour
     [Tooltip("Крупный спрайт скримера этого преподавателя.")]
     [SerializeField] private Sprite jumpscare;
 
+    [Tooltip("Личный звук скримера этого преподавателя.")]
+    [SerializeField] private AudioClip jumpscareSound;
+
     [Tooltip("Лицо в дверном проёме офиса.")]
     [SerializeField] private Sprite doorPeek;
 
@@ -291,22 +294,19 @@ public class Teacher : MonoBehaviour
             roomSize.x / Mathf.Max(own.x, 0.0001f) / px,
             roomSize.y / Mathf.Max(own.y, 0.0001f) / py,
             1f);
-
         sprite.sortingLayerID = room.sortingLayerID;
         sprite.sortingOrder = room.sortingOrder + 1 + (int)spawnLetter;
     }
-
     // Кадр комнаты на мониторе временно сдвигается. Спрайт преподавателя нужно совместить заново,
     // не меняя комнату, в которой он стоит.
     public void MatchOverlay()
     {
         if (Current == null) return;
-        if (sprite == null) sprite = GetComponent<SpriteRenderer>();
+        if (sprite == null) sprite = GetComponent(typeof(SpriteRenderer)) as SpriteRenderer;
         bool visible = sprite != null && sprite.enabled;
         AlignOverlay(Current);
         if (sprite != null) sprite.enabled = visible;
     }
-
     private void ApplySprite(LocationId id)
     {
         if (appearance == null)
@@ -314,50 +314,42 @@ public class Teacher : MonoBehaviour
             Debug.LogWarning($"{displayName}: не назначен TeacherAppearance", this);
             return;
         }
-
         Sprite s = appearance.GetSprite(id);
         if (s == null)
         {
             Debug.LogWarning($"{displayName}: нет спрайта для локации {id}", this);
             return;
         }
-
         sprite.sprite = s;
     }
-
     private void Update()
     {
         // Пауза, скример и Game Over: преподаватели стоят
         if (GameManager.Instance.State != GameState.Playing) return;
-
         switch (State)
         {
             case TeacherState.Moving:
                 MoveStep();
                 break;
-
             case TeacherState.AtDoor:
                 ThinkAtDoor();
                 break;
-
             default:
                 if (isWatcher) ThinkWatcher();
                 else ThinkPatrol();
                 break;
         }
     }
-
-    //не кислюк 
+    //не кислюк
     private void ThinkPatrol()
     {
         decisionTimer -= Time.deltaTime;
         if (decisionTimer > 0f) return;
         decisionTimer = PersonalWait(Current != null && Current.Id == LocationId.OfficeEntrance
-            ? DoorApproachSeconds()
-            : StaySeconds());
+        ? DoorApproachSeconds()
+        : StaySeconds());
         TryAdvance();
     }
-
     static Sprite LoadNamedSprite(string folder, string file)
     {
         Sprite direct = Resources.Load<Sprite>(folder + "/" + file);
@@ -382,12 +374,10 @@ public class Teacher : MonoBehaviour
             100f);
     }
 
-    // Следующая точка заданного маршрута. В дверь кабинета заходят только из прохода.
     private Location NextOnRoute()
     {
         if (route == null || route.Length == 0 || Current == null || graph == null)
             return null;
-
         int index = -1;
         for (int i = 0; i < route.Length; i++)
         {
@@ -397,33 +387,25 @@ public class Teacher : MonoBehaviour
                 break;
             }
         }
-
         if (index < 0 || index >= route.Length - 1)
             return null;
-
         Location next = graph.Get(route[index + 1]);
         if (next == null || next.Id == LocationId.PlayerOffice)
             return null;
-
         return next;
     }
-
     //кислюк
-
     private void ThinkWatcher()
     {
         // Сидит в кабинете 413, пока за его камерой следят. Дальше идёт по своему маршруту.
         if (Current.Id == LocationId.Office413 &&
-            player.SecondsSinceCameraViewed(LocationId.Office413) < settings.cameraNeglectSeconds)
+        player.SecondsSinceCameraViewed(LocationId.Office413) < settings.cameraNeglectSeconds)
             return;
-
         decisionTimer -= Time.deltaTime;
         if (decisionTimer > 0f) return;
         decisionTimer = PersonalWait(StaySeconds());
-
         TryAdvance();
     }
-
     // Из прохода у кабинета скримера нет. Скример только после шага в саму дверь.
     private void TryAdvance()
     {
@@ -434,51 +416,40 @@ public class Teacher : MonoBehaviour
                 StartMove(door);
             return;
         }
-
         Location next = NextOnRoute();
         if (next != null)
             StartMove(next);
     }
-
     //Движение
-
     private bool StartMove(Location next)
     {
         // На подходе могут стоять двое. Третий ждёт, пока кто-то уйдёт.
         if (approaches.IsApproach(next) && !approaches.TryOccupy(next, this))
             return false;
-
         // В новой комнате спрайт виден в тот же момент, без пустой паузы «в пути».
         ArriveAt(next);
         return true;
     }
-
     private void MoveStep()
     {
         moveTimer -= Time.deltaTime;
         if (moveTimer > 0f) return;
-
         ArriveAt(target);
     }
-
     private void ArriveAt(Location loc)
     {
         // Покидаем старую локацию: если это был подход, освобождаем его
         if (approaches.IsApproach(Current))
             approaches.Release(Current, this);
-
         cameFrom = Current;
         Place(loc);
         State = TeacherState.Idle;
-
         approaches.NotifyStep(this, loc);   // подсказки шагами и тенью (FR-09)
-
-        // В коридоре у кабинета ещё стоят. В дверь заходят следующим шагом.
+                                            // В коридоре у кабинета ещё стоят. В дверь заходят следующим шагом.
         if (loc.Id != LocationId.PlayerOffice)
             decisionTimer = PersonalWait(loc.Id == LocationId.OfficeEntrance
-                ? DoorApproachSeconds()
-                : StaySeconds());
-
+            ? DoorApproachSeconds()
+            : StaySeconds());
         if (loc.Id == LocationId.PlayerOffice)
         {
             StartWaitingAtDoor();
@@ -486,15 +457,12 @@ public class Teacher : MonoBehaviour
                 sprite.enabled = false;
         }
     }
-
     // Сколько постоять в коридоре у кабинета, прежде чем зайти в проём.
     private float DoorApproachSeconds()
     {
         return Mathf.Max(4f, StaySeconds() * 0.35f);
     }
-
     //Дверь кабинета и поимка
-
     private void StartWaitingAtDoor()
     {
         State = TeacherState.AtDoor;
@@ -504,7 +472,6 @@ public class Teacher : MonoBehaviour
         lightWasOn = false;
         flashesNeeded = 3 + (int)spawnLetter % 3;
     }
-
     private void ThinkAtDoor()
     {
         if (player != null && player.IsChatOpen)
@@ -512,7 +479,6 @@ public class Teacher : MonoBehaviour
             Catch();
             return;
         }
-
         // Каждое новое включение фонарика в проём считается отдельно.
         // После 3–5 раз преподаватель уходит в цикловую. На Кислюк свет не действует.
         bool lit = player != null && !IgnoresFlashlight && player.IsDoorLightOn;
@@ -526,18 +492,14 @@ public class Teacher : MonoBehaviour
             }
         }
         lightWasOn = lit;
-
         doorTimer -= Time.deltaTime;
         if (doorTimer > 0f) return;
-
         Catch();
     }
-
     private void Catch()
     {
-        GameManager.Instance.TriggerJumpscare(JumpscareFace);
+        GameManager.Instance.TriggerJumpscare(JumpscareFace, jumpscareSound);
     }
-
     // После света в проёме преподаватель возвращается в цикловую и идёт маршрут заново.
     private void SendHome()
     {
@@ -547,9 +509,7 @@ public class Teacher : MonoBehaviour
             Retreat();
             return;
         }
-
         approaches.ReleaseAllOf(this);
-
         cameFrom = Current;
         Place(home);
         State = TeacherState.Idle;
@@ -558,7 +518,6 @@ public class Teacher : MonoBehaviour
         lightWasOn = false;
         approaches.NotifyStep(this, home);
     }
-
     private void Retreat()
     {
         if (cameFrom == null || !StartMove(cameFrom))

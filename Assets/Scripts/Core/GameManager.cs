@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
 public enum GameState
 {
     Menu,
@@ -20,19 +21,17 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameSettings settings;
 
-    // События, на которые подписываются другие системы
     public event Action<GameState> StateChanged;
-    public event Action<int> HourChanged;   // 0..6
-    public event Action<int> NightStarted;  // номер ночи
+    public event Action<int> HourChanged;
+    public event Action<int> NightStarted;
 
     public GameState State { get; private set; } = GameState.Menu;
     public int NightNumber { get; private set; }
     public int CurrentHour { get; private set; }
 
-    // Генератор случайных чисел текущей ночи (NFR-03)
     public System.Random Rng { get; private set; }
 
-    private float timer;   // реальные секунды с начала ночи
+    private float timer;
     private float TotalNightSeconds => settings.hoursPerNight * settings.secondsPerGameHour;
 
     private void Awake()
@@ -86,8 +85,6 @@ public class GameManager : MonoBehaviour
         timer = 0f;
         CurrentHour = 0;
 
-        // Отдельный генератор на каждую ночь.
-        // При одинаковом seed поведение противников повторяется, что нужно для баланса.
         Rng = settings.randomSeed == 0
             ? new System.Random()
             : new System.Random(settings.randomSeed + NightNumber);
@@ -110,24 +107,33 @@ public class GameManager : MonoBehaviour
 
     public void RetryNight()
     {
-        // Повтор той же ночи с тем же номером (FR-04)
         StartNight(NightNumber);
     }
+
+    [Header("Настройки скримера")]
+    [SerializeField] private AudioClip jumpscareSound;
+    [SerializeField, Range(0f, 1f)] private float jumpscareVolume = 1f;
 
     public Sprite JumpscareSprite { get; private set; }
 
     Coroutine scareRoutine;
     GameObject scareRoot;
+    Image scareBg;
     Image scareFace;
+    Image scareOverlay;
     Text scareText;
+    AudioSource scareAudio;
+    AudioClip currentScareClip;
     bool scareLogged;
 
-    public void TriggerJumpscare(Sprite face = null)
+    public void TriggerJumpscare(Sprite face = null, AudioClip customSound = null)
     {
         if (State != GameState.Playing)
             return;
 
         JumpscareSprite = face;
+        currentScareClip = customSound != null ? customSound : jumpscareSound;
+
         SetState(GameState.Jumpscare);
         if (scareRoutine != null)
             StopCoroutine(scareRoutine);
@@ -145,6 +151,7 @@ public class GameManager : MonoBehaviour
         {
             ReturnFromCameras();
             BuildScareScreen();
+            PlayJumpscareAudio();
         }
         catch (Exception exception)
         {
@@ -157,29 +164,101 @@ public class GameManager : MonoBehaviour
             Debug.Log($"Ночь {NightNumber}, {GetClockText()}: игрока поймали. Скример.");
         }
 
-        float faceTime = UnityEngine.Random.Range(4f, 5f);
+        Camera cam = Camera.main;
+        Vector3 originalCamPos = cam != null ? cam.transform.position : Vector3.zero;
+
+        float faceTime = UnityEngine.Random.Range(3.2f, 4.2f);
         float elapsed = 0f;
+
         while (elapsed < faceTime)
         {
             elapsed += Time.unscaledDeltaTime;
-            float kick = Mathf.Clamp01(1f - elapsed / 0.18f);
+
+            // 1. Резкий вылет из глубины + пульсация
+            float popIn = Mathf.Clamp01(elapsed / 0.12f);
+            float baseScale = Mathf.Lerp(0.15f, 1.25f, popIn * popIn);
+            float pulse = Mathf.Sin(elapsed * 45f) * 0.08f * popIn;
+            float finalScale = baseScale + pulse;
+
+            // 2. Тряска лица и камеры
+            float shakeIntensity = Mathf.Lerp(55f, 22f, elapsed / faceTime);
+            Vector2 faceOffset = UnityEngine.Random.insideUnitCircle * shakeIntensity;
+
+            if (cam != null)
+            {
+                Vector2 camOffset = UnityEngine.Random.insideUnitCircle * (shakeIntensity * 0.08f);
+                cam.transform.position = new Vector3(
+                    originalCamPos.x + camOffset.x,
+                    originalCamPos.y + camOffset.y,
+                    originalCamPos.z);
+                cam.transform.rotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-4f, 4f));
+            }
+
+
+            // 3. Стробоскоп на фоне
+            float strobe = Mathf.PingPong(elapsed * 28f, 1f);
+            if (scareBg != null)
+            {
+                if (strobe > 0.82f)
+                    scareBg.color = new Color(0.75f, 0.05f, 0.05f, 1f);
+                else if (strobe > 0.65f)
+                    scareBg.color = new Color(0.25f, 0.25f, 0.25f, 1f);
+                else
+                    scareBg.color = Color.black;
+            }
+
+            // 4. Движение и мерцание самого лица
             if (scareFace != null)
             {
-                float slam = 1f + 0.18f * kick;
-                scareFace.rectTransform.localScale = new Vector3(slam, slam, 1f);
-                scareFace.color = Color.Lerp(Color.white, new Color(1f, 0.92f, 0.92f), 1f - kick);
-                float shake = 18f * kick;
-                scareFace.rectTransform.anchoredPosition = UnityEngine.Random.insideUnitCircle * shake;
+                scareFace.rectTransform.localScale = new Vector3(finalScale, finalScale, 1f);
+                scareFace.rectTransform.anchoredPosition = faceOffset;
+                scareFace.rectTransform.localRotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-6f, 6f));
+                scareFace.enabled = JumpscareSprite != null;
+                scareFace.color = strobe > 0.75f
+                    ? new Color(1f, 0.4f, 0.4f, 1f)
+                    : Color.white;
             }
+
+            // 5. Чёрные вспышки ПОВЕРХ лица скримера (эффект обрыва кадра / помех)
+            if (scareOverlay != null)
+            {
+                float topFlicker = Mathf.Sin(elapsed * 65f) + Mathf.Cos(elapsed * 37f);
+                if (topFlicker > 1.15f)
+                {
+                    // Полное перекрытие чёрным экраном поверх скримера
+                    scareOverlay.color = new Color(0f, 0f, 0f, 0.96f);
+                }
+                else if (topFlicker > 0.55f)
+                {
+                    // Полупрозрачное затемнение поверх лица
+                    scareOverlay.color = new Color(0f, 0f, 0f, 0.55f);
+                }
+                else if (strobe > 0.92f)
+                {
+                    // Редкая яркая красная вспышка поверх всего экрана
+                    scareOverlay.color = new Color(0.85f, 0.02f, 0.02f, 0.45f);
+                }
+                else
+                {
+                    // Прозрачно — скример виден полностью
+                    scareOverlay.color = new Color(0f, 0f, 0f, 0f);
+                }
+            }
+
             yield return null;
         }
 
+        if (cam != null) { cam.transform.position = originalCamPos; cam.transform.rotation = Quaternion.identity; }
+        if (scareBg != null)
+            scareBg.color = Color.black;
+        if (scareOverlay != null)
+            scareOverlay.color = new Color(0f, 0f, 0f, 0f);
         if (scareFace != null)
             scareFace.enabled = false;
         if (scareText != null)
             scareText.enabled = true;
 
-        float verdictTime = UnityEngine.Random.Range(5f, 6f);
+        float verdictTime = UnityEngine.Random.Range(4f, 5f);
         float shown = 0f;
         while (shown < verdictTime)
         {
@@ -190,9 +269,28 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("MainMenu");
     }
 
+    void PlayJumpscareAudio()
+    {
+        AudioClip clipToPlay = currentScareClip != null ? currentScareClip : jumpscareSound;
+        if (clipToPlay == null)
+            return;
+
+        if (scareAudio == null)
+        {
+            scareAudio = (AudioSource)gameObject.GetComponent(typeof(AudioSource));
+            if (scareAudio == null)
+                scareAudio = (AudioSource)gameObject.AddComponent(typeof(AudioSource));
+        }
+
+        scareAudio.playOnAwake = false;
+        scareAudio.loop = false;
+        scareAudio.volume = jumpscareVolume;
+        scareAudio.PlayOneShot(clipToPlay, jumpscareVolume);
+    }
+
     void ReturnFromCameras()
     {
-        ToggleCams cams = FindAnyObjectByType<ToggleCams>();
+        ToggleCams cams = (ToggleCams)FindAnyObjectByType(typeof(ToggleCams));
         if (cams != null)
             cams.CloseCameras();
 
@@ -200,7 +298,7 @@ public class GameManager : MonoBehaviour
         if (officeObject != null)
         {
             officeObject.SetActive(true);
-            SpriteRenderer office = officeObject.GetComponent<SpriteRenderer>();
+            SpriteRenderer office = (SpriteRenderer)officeObject.GetComponent(typeof(SpriteRenderer));
             if (office != null)
                 office.enabled = true;
         }
@@ -216,25 +314,30 @@ public class GameManager : MonoBehaviour
             Destroy(scareRoot);
 
         scareRoot = new GameObject("ScareScreen");
-        var canvas = scareRoot.AddComponent<Canvas>();
+        var canvas = (Canvas)scareRoot.AddComponent(typeof(Canvas));
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 1000;
-        var scaler = scareRoot.AddComponent<CanvasScaler>();
+        var scaler = (CanvasScaler)scareRoot.AddComponent(typeof(CanvasScaler));
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scareRoot.AddComponent<GraphicRaycaster>();
+        scareRoot.AddComponent(typeof(GraphicRaycaster));
+        canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = Camera.main;
+        canvas.planeDistance = 1f;
 
+        // 1. Задний фон
         var blackObject = new GameObject("Black");
         blackObject.transform.SetParent(scareRoot.transform, false);
-        var black = blackObject.AddComponent<Image>();
-        black.sprite = WhiteSprite();
-        black.color = Color.black;
-        black.raycastTarget = true;
-        Stretch(black.rectTransform);
+        scareBg = (Image)blackObject.AddComponent(typeof(Image));
+        scareBg.sprite = WhiteSprite();
+        scareBg.color = Color.black;
+        scareBg.raycastTarget = true;
+        Stretch(scareBg.rectTransform);
 
+        // 2. Лицо скримера
         var faceObject = new GameObject("Face");
         faceObject.transform.SetParent(scareRoot.transform, false);
-        scareFace = faceObject.AddComponent<Image>();
+        scareFace = (Image)faceObject.AddComponent(typeof(Image));
         scareFace.sprite = JumpscareSprite;
         scareFace.preserveAspect = true;
         scareFace.color = Color.white;
@@ -246,22 +349,32 @@ public class GameManager : MonoBehaviour
         faceRect.sizeDelta = new Vector2(1680f, 980f);
         faceRect.anchoredPosition = Vector2.zero;
 
+        // 3. Верхний мигающий слой поверх скримера
+        var overlayObject = new GameObject("TopBlackOverlay");
+        overlayObject.transform.SetParent(scareRoot.transform, false);
+        scareOverlay = (Image)overlayObject.AddComponent(typeof(Image));
+        scareOverlay.sprite = WhiteSprite();
+        scareOverlay.color = new Color(0f, 0f, 0f, 0f);
+        scareOverlay.raycastTarget = false;
+        Stretch(scareOverlay.rectTransform);
+
+        // 4. Финальная надпись
         var textObject = new GameObject("Verdict");
         textObject.transform.SetParent(scareRoot.transform, false);
-        scareText = textObject.AddComponent<Text>();
+        scareText = (Text)textObject.AddComponent(typeof(Text));
         scareText.text = "вас отчислили";
         scareText.alignment = TextAnchor.MiddleCenter;
         scareText.fontSize = 86;
         scareText.color = new Color(0.62f, 0.02f, 0.04f, 1f);
-        scareText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        scareText.font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
         if (scareText.font == null)
-            scareText.font = Resources.Load<Font>("Fonts & Materials/LiberationSans");
+            scareText.font = (Font)Resources.Load("Fonts & Materials/LiberationSans", typeof(Font));
         if (scareText.font == null)
             scareText.font = Font.CreateDynamicFontFromOSFont("Arial", 86);
         scareText.horizontalOverflow = HorizontalWrapMode.Overflow;
         scareText.verticalOverflow = VerticalWrapMode.Overflow;
         scareText.enabled = false;
-        var outline = textObject.AddComponent<Outline>();
+        var outline = (Outline)textObject.AddComponent(typeof(Outline));
         outline.effectColor = new Color(0.2f, 0f, 0f, 1f);
         outline.effectDistance = new Vector2(4f, -3f);
         Stretch(scareText.rectTransform);
@@ -274,7 +387,6 @@ public class GameManager : MonoBehaviour
         texture.Apply();
         return Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f));
     }
-
     static void Stretch(RectTransform rect)
     {
         rect.anchorMin = Vector2.zero;
@@ -282,29 +394,23 @@ public class GameManager : MonoBehaviour
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
     }
-
     public void TogglePause()
     {
         if (State == GameState.Playing) SetState(GameState.Paused);
         else if (State == GameState.Paused) SetState(GameState.Playing);
     }
-
-    //Текст часов в формате 00:00 … 06:00.
     public string GetClockText()
     {
         float hourFloat = timer / settings.secondsPerGameHour;
         int hour = Mathf.Min(Mathf.FloorToInt(hourFloat), settings.hoursPerNight);
         int minute = hour >= settings.hoursPerNight
-            ? 0
-            : Mathf.FloorToInt((hourFloat - hour) * 60f);
-
+        ? 0
+        : Mathf.FloorToInt((hourFloat - hour) * 60f);
         return $"{hour:00}:{minute:00}";
     }
-
     private void SetState(GameState newState)
     {
         if (State == newState) return;
-
         State = newState;
         StateChanged?.Invoke(newState);
     }
