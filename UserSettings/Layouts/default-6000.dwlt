@@ -341,8 +341,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "UnityEditor.MainToolbarWindow\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1
-    y: 51
+    x: 0
+    y: 0
     width: 1186
     height: 36
   m_SerializedDataModeController:
@@ -622,7 +622,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 288
-    y: 87
+    y: 24
     width: 645
     height: 649
   m_SerializedDataModeController:
@@ -1276,8 +1276,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1
-    y: 87
+    x: 0
+    y: 24
     width: 286
     height: 649
   m_SerializedDataModeController:
@@ -1319,8 +1319,8 @@ MonoBehaviour:
       - m_Data: 60072
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: NewScreen
-        m_OriginalName: NewScreen
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
@@ -1328,10 +1328,10 @@ MonoBehaviour:
           width: 0
           height: 0
         m_UserData:
-          m_Data: 50852
+          m_Data: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_TrimLeadingAndTrailingWhitespace: 0
         m_ClientGUIView: {fileID: 8}
@@ -1521,8 +1521,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1
-    y: 762
+    x: 0
+    y: 699
     width: 933
     height: 216
   m_SerializedDataModeController:
@@ -1573,11 +1573,7 @@ MonoBehaviour:
       m_Data: 51502
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51418
-    - m_Data: 51430
-    - m_Data: 51436
-    - m_Data: 1000000000
-    - m_Data: 2147483647
+    - m_Data: 51374
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1608,7 +1604,9 @@ MonoBehaviour:
     m_SelectedIDs: []
     m_LastClickedID:
       m_Data: 0
-    m_ExpandedIDs: []
+    m_ExpandedIDs:
+    - m_Data: 0
+    - m_Data: 51374
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1733,7 +1731,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 935
-    y: 87
+    y: 24
     width: 251
     height: 891
   m_SerializedDataModeController:

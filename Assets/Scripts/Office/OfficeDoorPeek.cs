@@ -38,6 +38,8 @@ public class OfficeDoorPeek : MonoBehaviour
             var view = new GameObject("DoorPeek" + i);
             view.transform.SetParent(transform, false);
             SpriteRenderer renderer = view.AddComponent<SpriteRenderer>();
+            renderer.sortingLayerName = "Default"; // Слой как у офиса
+            renderer.sortingOrder = 2;             // Выше офиса (0), но ниже вашего спрайта (5)
             renderer.enabled = false;
             slots[i] = renderer;
         }
@@ -54,8 +56,11 @@ public class OfficeDoorPeek : MonoBehaviour
         var face = new GameObject("Screamer");
         face.transform.SetParent(transform, false);
         screamer = face.AddComponent<SpriteRenderer>();
+        screamer.sortingLayerName = "Default"; // Слой как у офиса
+        screamer.sortingOrder = 3;             // Ниже вашего нового спрайта (5)
         screamer.enabled = false;
     }
+
 
     void LateUpdate()
     {

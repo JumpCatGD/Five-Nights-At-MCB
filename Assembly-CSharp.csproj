@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Player\BatteryEnergy.cs" />
     <Compile Include="Assets\Scripts\Cameras\CameraViewSwitcher.cs" />
     <Compile Include="Assets\Scripts\Cameras\FlashlightInput.cs" />
+    <Compile Include="Assets\Scripts\Office\DoorCoverSprite.cs" />
     <Compile Include="Assets\Scripts\UI\MenuButtunStyle.cs" />
     <Compile Include="Assets\Scripts\Enemies\TeacherAppearance.cs" />
     <Compile Include="Assets\Scripts\Debug\GameDebugHud.cs" />
