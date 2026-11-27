@@ -54,9 +54,13 @@
     <Compile Include="Assets\Scripts\Locations\Location.cs" />
     <Compile Include="Assets\Scripts\Cameras\EdgeCameraPan.cs" />
     <Compile Include="Assets\Scripts\Enemies\Teacher.cs" />
+    <Compile Include="Assets\Scripts\Cameras\CameraUiSelection.cs" />
     <Compile Include="Assets\Scripts\Cameras\NightCameraFeed.cs" />
     <Compile Include="Assets\Scripts\Cameras\NightFlashlight.cs" />
+    <Compile Include="Assets\Scripts\Office\TVClickTrigger.cs" />
+    <Compile Include="Assets\Scripts\Player\BatteryEnergy.cs" />
     <Compile Include="Assets\Scripts\Cameras\CameraViewSwitcher.cs" />
+    <Compile Include="Assets\Scripts\Cameras\FlashlightInput.cs" />
     <Compile Include="Assets\Scripts\UI\MenuButtunStyle.cs" />
     <Compile Include="Assets\Scripts\Enemies\TeacherAppearance.cs" />
     <Compile Include="Assets\Scripts\Debug\GameDebugHud.cs" />
@@ -92,6 +96,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+    <None Include="Assets\Shaders\CameraSpotlight.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />

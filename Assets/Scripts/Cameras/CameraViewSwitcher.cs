@@ -12,6 +12,7 @@ public class CameraViewSwitcher : MonoBehaviour
     private float officeCameraSize;
     private bool hasOfficeCameraPosition;
     private int currentIndex;
+    public int CurrentIndex => currentIndex;
 
     private void Awake()
     {

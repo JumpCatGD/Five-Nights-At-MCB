@@ -12,9 +12,11 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
         OpenCameras();
     }
 
-    private void OpenCameras()
+    public void OpenCameras()
     {
         if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
+            return;
+        if (BatteryEnergy.Instance != null && !BatteryEnergy.Instance.HasPower)
             return;
 
         if (cameraPlaceholder == null || mainOffice == null || laptop == null)
@@ -28,7 +30,9 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
         cameraPlaceholder.SetActive(true);
         officeRenderer.enabled = false;
         laptop.SetActive(false);
-        NightCameraFeed.Instance.Open();
+        if (cameraPlaceholder.name == "CameraView")
+            NightCameraFeed.Instance.Open();
+
     }
 
     public void CloseCameras()
@@ -41,8 +45,9 @@ public class ToggleCams : MonoBehaviour, IPointerClickHandler
         if (officeRenderer == null)
             return;
 
-        if (NightCameraFeed.Instance != null)
+        if (cameraPlaceholder.name == "CameraView" && NightCameraFeed.Instance != null)
             NightCameraFeed.Instance.Close();
+
 
         officeRenderer.enabled = true;
         laptop.SetActive(true);

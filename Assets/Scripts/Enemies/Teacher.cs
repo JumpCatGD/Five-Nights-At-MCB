@@ -27,7 +27,7 @@ public class Teacher : MonoBehaviour
     [Tooltip("Крупный спрайт скримера этого преподавателя.")]
     [SerializeField] private Sprite jumpscare;
 
-    [Tooltip("Уникальный звук скримера этого преподавателя.")]
+    [Tooltip("Личный звук скримера этого преподавателя.")]
     [SerializeField] private AudioClip jumpscareSound;
 
     [Tooltip("Лицо в дверном проёме офиса.")]
@@ -292,9 +292,9 @@ public class Teacher : MonoBehaviour
         float py = Mathf.Abs(parent.y) < 0.0001f ? 1f : parent.y;
 
         transform.localScale = new Vector3(
-roomSize.x / Mathf.Max(own.x, 0.0001f) / px,
-roomSize.y / Mathf.Max(own.y, 0.0001f) / py,
-1f);
+            roomSize.x / Mathf.Max(own.x, 0.0001f) / px,
+            roomSize.y / Mathf.Max(own.y, 0.0001f) / py,
+            1f);
         sprite.sortingLayerID = room.sortingLayerID;
         sprite.sortingOrder = room.sortingOrder + 1 + (int)spawnLetter;
     }
@@ -495,7 +495,7 @@ roomSize.y / Mathf.Max(own.y, 0.0001f) / py,
         if (doorTimer > 0f) return;
         Catch();
     }
-    public void Catch()
+    private void Catch()
     {
         GameManager.Instance.TriggerJumpscare(JumpscareFace, jumpscareSound);
     }

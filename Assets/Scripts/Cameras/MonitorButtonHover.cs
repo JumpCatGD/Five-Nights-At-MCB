@@ -11,6 +11,9 @@ public class MonitorButtonHover : MonoBehaviour, IPointerEnterHandler
 
     private void Awake()
     {
+        if (toggleCams == null)
+            toggleCams = FindFirstObjectByType<ToggleCams>();
+
         SpriteRenderer button = GetComponent<SpriteRenderer>();
         if (button == null)
             return;

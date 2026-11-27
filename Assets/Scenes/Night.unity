@@ -250,7 +250,7 @@ MonoBehaviour:
   isWatcher: 0
   route: 0000000007000000060000000500000008000000
   jumpscare: {fileID: 739070024681142431, guid: eaacf8fd93609844fb094f6787976234, type: 3}
-  jumpscareSound: {fileID: 0}
+  jumpscareSound: {fileID: 8300000, guid: 6c74270d195c401469dbd1ac9252a417, type: 3}
   doorPeek: {fileID: 21300000, guid: 8d2f0b5c3e7a4f9b0c1d2e3f4a5b6c7d, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
@@ -400,7 +400,7 @@ MonoBehaviour:
   isWatcher: 0
   route: 00000000070000000b0000000100000008000000
   jumpscare: {fileID: 3974276702734929109, guid: 4f30ca38c9f4ff744a2a200ceb580915, type: 3}
-  jumpscareSound: {fileID: 0}
+  jumpscareSound: {fileID: 8300000, guid: bf90503178e84bc4bbbd30cf5fa86663, type: 3}
   doorPeek: {fileID: 21300000, guid: 7c1e9a4b2d6f4e8a9b0c1d2e3f4a5b6c, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
@@ -667,7 +667,7 @@ MonoBehaviour:
   isWatcher: 0
   route: 0000000007000000030000000100000008000000
   jumpscare: {fileID: 3594737993668847768, guid: 82adbb15283ddcd459195e8631ff2c18, type: 3}
-  jumpscareSound: {fileID: 0}
+  jumpscareSound: {fileID: 8300000, guid: 26760eddb37b20d4f9eba14ff49cf5c8, type: 3}
   doorPeek: {fileID: 21300000, guid: 9e3a1c6d4f8b4a0c1d2e3f4a5b6c7d8e, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
@@ -849,7 +849,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8033163056289396375, guid: 062377654c249a7408ab1e7bb9064cf9, type: 3}
+  m_Sprite: {fileID: 6149944558465839744, guid: 519ded46345a4374f912cf8edfb6564c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1191,7 +1191,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6149944558465839744, guid: 519ded46345a4374f912cf8edfb6564c, type: 3}
+  m_Sprite: {fileID: -2180146754148208376, guid: fd5629f7412dfd7478c83d4f4ec7e598, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1387,7 +1387,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 2496675834751320340, guid: 294664e2801568c479e2971dd1100fce, type: 3}
+  m_Sprite: {fileID: 8916447827281831318, guid: 523f6c39edccc2d429453e32d93d01e0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1629,7 +1629,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 6
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5667654300240359217, guid: bd5a700f3e73c2b43ad1153541082c11, type: 3}
+  m_Sprite: {fileID: 8033163056289396375, guid: 062377654c249a7408ab1e7bb9064cf9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1866,7 +1866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
-  defaultJumpscareSound: {fileID: 0}
+  jumpscareSound: {fileID: 8300000, guid: 26760eddb37b20d4f9eba14ff49cf5c8, type: 3}
   jumpscareVolume: 1
 --- !u!4 &834618276
 Transform:
@@ -2282,7 +2282,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8916447827281831318, guid: 523f6c39edccc2d429453e32d93d01e0, type: 3}
+  m_Sprite: {fileID: 5667654300240359217, guid: bd5a700f3e73c2b43ad1153541082c11, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2707,6 +2707,12 @@ MonoBehaviour:
   beam: {fileID: 134600737}
   darkness: {fileID: 828697375}
   beamSprite: {fileID: 2558674366271838038, guid: d9531cef6164e3e458b1dc48836c1b84, type: 3}
+  activationArea:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
 --- !u!1 &1442927226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2902,7 +2908,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2180146754148208376, guid: fd5629f7412dfd7478c83d4f4ec7e598, type: 3}
+  m_Sprite: {fileID: 2496675834751320340, guid: 294664e2801568c479e2971dd1100fce, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3226,7 +3232,7 @@ MonoBehaviour:
   isWatcher: 1
   route: 0a0000000700000004000000020000000100000008000000
   jumpscare: {fileID: 6900256364726767626, guid: afd71fd25696d2f47b5ca395f5e96591, type: 3}
-  jumpscareSound: {fileID: 0}
+  jumpscareSound: {fileID: 8300000, guid: fc2cb9b1a2c59194f8f0909f9161b7d8, type: 3}
   doorPeek: {fileID: 21300000, guid: af4b2d7e5a9c4b1d2e3f4a5b6c7d8e9f, type: 3}
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
   graph: {fileID: 244909015}
