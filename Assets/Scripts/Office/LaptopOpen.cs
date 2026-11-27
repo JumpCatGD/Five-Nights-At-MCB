@@ -5,7 +5,8 @@ public class LaptopOpen : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 {
     [SerializeField] private GameObject _laptopClosed;
     [SerializeField] private GameObject _laptopOpen;
-    [SerializeField] private GameObject _laptopScreen; 
+    [SerializeField] private GameObject _laptopScreen;
+    [SerializeField] private GameObject _closeButton; 
     AudioSource laptopOpenSound;
 
     private void Awake()
@@ -22,6 +23,13 @@ public class LaptopOpen : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         if (_laptopScreen != null)
             _laptopScreen.SetActive(true);
+
+        GameObject exit = _closeButton;
+        if (exit == null && _laptopScreen != null && _laptopScreen.transform.childCount > 0)
+            exit = _laptopScreen.transform.GetChild(0).gameObject;
+
+        if (exit != null)
+            exit.SetActive(true);
     }
 
     private void SetHovered(bool hovered)

@@ -436,7 +436,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1588.6, y: -43}
+  m_AnchoredPosition: {x: 91, y: -43}
   m_SizeDelta: {x: 240, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &492003822
@@ -729,6 +729,7 @@ MonoBehaviour:
   _laptopClosed: {fileID: 1663245980}
   _laptopOpen: {fileID: 562076401}
   _laptopScreen: {fileID: 1520317516}
+  _closeButton: {fileID: 1432280876}
 --- !u!61 &599167932
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1283,7 +1284,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1432280877
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2064,7 +2065,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1588.5, y: -113}
+  m_AnchoredPosition: {x: 90.900024, y: -113}
   m_SizeDelta: {x: 240, y: 87.7537}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1927001002

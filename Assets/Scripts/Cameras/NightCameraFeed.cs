@@ -7,19 +7,20 @@ public class NightCameraFeed : MonoBehaviour
 {
     public static NightCameraFeed Instance { get; private set; }
 
+    // Кнопки Cam 1..11. Комнаты и позы не переставлять: номер камеры — только этот порядок.
     static readonly LocationId[] Cameras =
     {
-        LocationId.CycleRoom,
-        LocationId.Office413,
-        LocationId.Corridor4F,
-        LocationId.PassageRight,
-        LocationId.Stairs3,
-        LocationId.Elevator4,
-        LocationId.Stairs2,
-        LocationId.Stairs1,
-        LocationId.Corridor2F,
-        LocationId.PassageLeft,
-        LocationId.OfficeEntrance,
+        LocationId.CycleRoom,      // 1 компьютерный класс
+        LocationId.Office413,      // 2 кабинет
+        LocationId.Elevator4,      // 3 лифт
+        LocationId.PassageRight,   // 4 коридор
+        LocationId.PassageLeft,    // 5 коридор
+        LocationId.Stairs1,        // 6 лестница
+        LocationId.Stairs2,        // 7 лестница
+        LocationId.Stairs3,        // 8 лестница
+        LocationId.Corridor4F,     // 9 холл
+        LocationId.Corridor2F,     // 10 холл у щитка
+        LocationId.OfficeEntrance, // 11 проём у лифта
     };
 
     readonly Dictionary<LocationId, Location> locations = new();

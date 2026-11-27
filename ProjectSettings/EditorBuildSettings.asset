@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: 27c1d43b51d407c4e9fcdb8423bf3178
+  - enabled: 1
+    path: Assets/Scenes/NightIntro.unity
+    guid: a3c8e1f04b2d4e6a9c7d5e1f8b0a4c62
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

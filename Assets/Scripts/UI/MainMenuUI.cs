@@ -21,12 +21,12 @@ public class MainMenuUI : MonoBehaviour
     {
         PlayerPrefs.SetInt("CurrentNight", 1);
         PlayerPrefs.Save();
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene("NightIntro");
     }
 
     public void ContinueGame()
     {
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene("NightIntro");
     }
 
     public void ExitGame()

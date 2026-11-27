@@ -140,18 +140,29 @@ public class Teacher : MonoBehaviour
     ? settings.travelTimePerRoom / settings.watcherSpeedMultiplier
     : settings.travelTimePerRoom;
 
-    // Сколько секунд стоять на локации. Ночь 1 долгая, к шестой пауза короткая.
+    // Сколько секунд стоять на локации. Ночь 1 долгая, к шестой пауза короче, но не мгновенная.
     private float StaySeconds()
     {
         int night = 1;
         if (GameManager.Instance != null)
             night = Mathf.Max(1, GameManager.Instance.NightNumber);
 
-        float t = Mathf.Clamp01((night - 1) / 5f);
-        float stay = Mathf.Lerp(36f, 6f, t);
+        int aggression = settings != null ? settings.GetAggression(night) : 3;
+        float t = Mathf.Clamp01((aggression - 3) / 15f);
+        float stay = Mathf.Lerp(40f, 12f, t);
         if (isWatcher)
             stay /= Mathf.Max(1f, settings.watcherSpeedMultiplier);
         return stay;
+    }
+
+    private float NightPressure()
+    {
+        int night = 1;
+        if (GameManager.Instance != null)
+            night = Mathf.Max(1, GameManager.Instance.NightNumber);
+
+        int aggression = settings != null ? settings.GetAggression(night) : 3;
+        return Mathf.Clamp01((aggression - 3) / 15f);
     }
 
     // Своя пауза у каждого: двое на одной локации не уходят в один момент.
@@ -397,8 +408,9 @@ public class Teacher : MonoBehaviour
     private void ThinkWatcher()
     {
         // Сидит в кабинете 413, пока за его камерой следят. Дальше идёт по своему маршруту.
+        float neglect = settings.cameraNeglectSeconds * Mathf.Lerp(1f, 0.5f, NightPressure());
         if (Current.Id == LocationId.Office413 &&
-        player.SecondsSinceCameraViewed(LocationId.Office413) < settings.cameraNeglectSeconds)
+        player.SecondsSinceCameraViewed(LocationId.Office413) < neglect)
             return;
         decisionTimer -= Time.deltaTime;
         if (decisionTimer > 0f) return;
@@ -466,7 +478,8 @@ public class Teacher : MonoBehaviour
     {
         State = TeacherState.AtDoor;
         float roll = rng != null ? (float)rng.NextDouble() : 0.5f;
-        doorTimer = 10f + roll * 5f;
+        float pressure = NightPressure();
+        doorTimer = Mathf.Lerp(12f, 8f, pressure) + roll * Mathf.Lerp(4f, 3f, pressure);
         lightHits = 0;
         lightWasOn = false;
         flashesNeeded = 3 + (int)spawnLetter % 3;
