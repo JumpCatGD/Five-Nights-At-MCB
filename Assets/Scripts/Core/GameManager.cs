@@ -170,7 +170,7 @@ public class GameManager : MonoBehaviour
         Camera cam = Camera.main;
         Vector3 originalCamPos = cam != null ? cam.transform.position : Vector3.zero;
 
-        float faceTime = UnityEngine.Random.Range(3.2f, 4.2f);
+        float faceTime = UnityEngine.Random.Range(1.2f, 1.6f);
         float elapsed = 0f;
 
         while (elapsed < faceTime)
@@ -261,7 +261,7 @@ public class GameManager : MonoBehaviour
         if (scareText != null)
             scareText.enabled = true;
 
-        float verdictTime = UnityEngine.Random.Range(4f, 5f);
+        float verdictTime = UnityEngine.Random.Range(1.4f, 1.8f);
         float shown = 0f;
         while (shown < verdictTime)
         {
@@ -287,8 +287,8 @@ public class GameManager : MonoBehaviour
 
         scareAudio.playOnAwake = false;
         scareAudio.loop = false;
-        scareAudio.volume = jumpscareVolume;
-        scareAudio.PlayOneShot(clipToPlay, jumpscareVolume);
+        scareAudio.volume = 1f;
+        scareAudio.PlayOneShot(clipToPlay, jumpscareVolume * AudioLevels.Effects);
     }
 
     void ReturnFromCameras()

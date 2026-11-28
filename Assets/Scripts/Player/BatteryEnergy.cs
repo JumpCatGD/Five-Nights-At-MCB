@@ -13,20 +13,11 @@ public class BatteryEnergy : MonoBehaviour
     [SerializeField] private CameraFlashlightHold cameraFlashlight;
     [SerializeField] private EdgeCameraPan officePan;
     [SerializeField] private ToggleCams cameraToggle;
-    [SerializeField, Range(0f, 1f)] private float emptyBatteryOpacity = 0.15f;
+    [SerializeField] private Image[] segments = new Image[4];
 
     private float charge = 100f;
     private TextMeshProUGUI chargeLabel;
     private GameManager subscribedManager;
-    private Image batteryImage;
-    private RectTransform segmentRoot;
-    private readonly Image[] segments = new Image[4];
-    private readonly RectTransform[] segmentMasks = new RectTransform[4];
-    private readonly RectTransform[] segmentArt = new RectTransform[4];
-
-    // Horizontal positions of the four cells in the original BatteryHud.png.
-    private static readonly float[] CellLeft = { 24f, 236f, 446f, 654f };
-    private static readonly float[] CellRight = { 228f, 437f, 647f, 863f };
 
     public float Charge => charge;
     public bool HasPower => charge > 0f;
@@ -34,7 +25,6 @@ public class BatteryEnergy : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        CreateSegments();
         CreateLabel();
         UpdateLabel();
     }
@@ -85,78 +75,13 @@ public class BatteryEnergy : MonoBehaviour
         UpdateLabel();
     }
 
-    private void CreateSegments()
-    {
-        batteryImage = GetComponent<Image>();
-        if (batteryImage.sprite == null)
-            return;
-
-        var root = new GameObject("BatterySegments", typeof(RectTransform));
-        root.transform.SetParent(transform, false);
-        segmentRoot = (RectTransform)root.transform;
-        segmentRoot.anchorMin = segmentRoot.anchorMax = new Vector2(0.5f, 0.5f);
-
-        for (int i = 0; i < segments.Length; i++)
-        {
-            var maskObject = new GameObject($"CellMask{i + 1}", typeof(RectTransform), typeof(RectMask2D));
-            maskObject.transform.SetParent(segmentRoot, false);
-            segmentMasks[i] = (RectTransform)maskObject.transform;
-
-            var art = new GameObject("BatteryArt", typeof(RectTransform));
-            art.transform.SetParent(maskObject.transform, false);
-            segmentArt[i] = (RectTransform)art.transform;
-            Image image = art.AddComponent<Image>();
-            image.sprite = batteryImage.sprite;
-            image.preserveAspect = false;
-            image.raycastTarget = false;
-            segments[i] = image;
-        }
-
-        Color color = batteryImage.color;
-        color.a *= emptyBatteryOpacity;
-        batteryImage.color = color;
-        FitSegments();
-    }
-
-    private void OnRectTransformDimensionsChange()
-    {
-        if (segmentRoot != null && segmentMasks[segments.Length - 1] != null)
-            FitSegments();
-    }
-
-    private void FitSegments()
-    {
-        Sprite sprite = batteryImage.sprite;
-        RectTransform batteryRect = (RectTransform)transform;
-        Rect rect = batteryRect.rect;
-        float scale = Mathf.Min(rect.width / sprite.rect.width, rect.height / sprite.rect.height);
-        Vector2 size = sprite.rect.size * scale;
-        segmentRoot.sizeDelta = size;
-        segmentRoot.anchoredPosition = Vector2.zero;
-
-        for (int i = 0; i < segments.Length; i++)
-        {
-            float left = (CellLeft[i] - sprite.rect.xMin) / sprite.rect.width;
-            float right = (CellRight[i] - sprite.rect.xMin) / sprite.rect.width;
-            RectTransform mask = segmentMasks[i];
-            mask.anchorMin = new Vector2(left, 0f);
-            mask.anchorMax = new Vector2(right, 1f);
-            mask.offsetMin = mask.offsetMax = Vector2.zero;
-
-            RectTransform art = segmentArt[i];
-            art.anchorMin = art.anchorMax = new Vector2(0.5f, 0.5f);
-            art.sizeDelta = size;
-            art.anchoredPosition = new Vector2((0.5f - (left + right) * 0.5f) * size.x, 0f);
-        }
-    }
-
     private void CreateLabel()
     {
         var labelObject = new GameObject("ChargePercent", typeof(RectTransform));
         labelObject.transform.SetParent(transform, false);
         chargeLabel = labelObject.AddComponent<TextMeshProUGUI>();
         chargeLabel.alignment = TextAlignmentOptions.Center;
-        chargeLabel.color = Color.black;
+        chargeLabel.color = Color.white;
         chargeLabel.fontSize = 30f;
         chargeLabel.raycastTarget = false;
 
@@ -166,10 +91,10 @@ public class BatteryEnergy : MonoBehaviour
             chargeLabel.font = existingText.font;
 
         RectTransform rect = chargeLabel.rectTransform;
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = Vector2.zero;
-        rect.offsetMax = Vector2.zero;
+        rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.sizeDelta = new Vector2(120f, 50f);
+        rect.anchoredPosition = new Vector2(12f, 0f);
     }
 
     private void UpdateLabel()
@@ -178,7 +103,7 @@ public class BatteryEnergy : MonoBehaviour
             chargeLabel.text = $"{charge:0.0}%";
 
         int litCells = Mathf.CeilToInt(charge / 25f);
-        for (int i = 0; i < segments.Length; i++)
+        for (int i = 0; segments != null && i < segments.Length; i++)
         {
             if (segments[i] != null)
                 segments[i].enabled = i < litCells;

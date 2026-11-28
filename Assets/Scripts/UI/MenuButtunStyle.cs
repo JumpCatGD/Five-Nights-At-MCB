@@ -19,6 +19,12 @@ public class MenuButtunStyle : MonoBehaviour, IPointerEnterHandler, ISelectHandl
     private void Awake()
     {
         button = GetComponent<Button>();
+        if (audioSource == null || audioSource.clip != null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+        }
         SetSelectedVisual(false);
     }
 
@@ -54,7 +60,7 @@ public class MenuButtunStyle : MonoBehaviour, IPointerEnterHandler, ISelectHandl
     {
         if (button != null && button.interactable && audioSource != null && clickSound != null)
         {
-            audioSource.PlayOneShot(clickSound);
+            audioSource.PlayOneShot(clickSound, AudioLevels.Effects);
         }
     }
 

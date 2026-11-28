@@ -20,6 +20,7 @@ public class Teacher : MonoBehaviour
 
     [Tooltip("Включить для преподавателя Г (стартует в кабинете 413)")]
     [SerializeField] private bool isWatcher;
+    [SerializeField, Min(0.1f)] private float watcherSecondsPerCamera = 7f;
 
     [Tooltip("Фиксированный маршрут. Преподаватель идёт по нему по порядку, без случайных соседей.")]
     [SerializeField] private LocationId[] route;
@@ -247,7 +248,7 @@ public class Teacher : MonoBehaviour
 
         cameFrom = null;
         target = null;
-        decisionTimer = PersonalWait(StaySeconds());
+        decisionTimer = isWatcher ? watcherSecondsPerCamera : PersonalWait(StaySeconds());
 
         Place(graph.Get(startLocation));
         State = TeacherState.Idle;
@@ -407,14 +408,12 @@ public class Teacher : MonoBehaviour
     //кислюк
     private void ThinkWatcher()
     {
-        // Сидит в кабинете 413, пока за его камерой следят. Дальше идёт по своему маршруту.
-        float neglect = settings.cameraNeglectSeconds * Mathf.Lerp(1f, 0.5f, NightPressure());
-        if (Current.Id == LocationId.Office413 &&
-        player.SecondsSinceCameraViewed(LocationId.Office413) < neglect)
+        // Преподаватель Г двигается только при полной шкале подозрения.
+        if (LaptopCoding.Instance == null || !LaptopCoding.Instance.IsFullySuspicious)
             return;
         decisionTimer -= Time.deltaTime;
         if (decisionTimer > 0f) return;
-        decisionTimer = PersonalWait(StaySeconds());
+        decisionTimer = watcherSecondsPerCamera;
         TryAdvance();
     }
     // Из прохода у кабинета скримера нет. Скример только после шага в саму дверь.
@@ -458,9 +457,8 @@ public class Teacher : MonoBehaviour
         approaches.NotifyStep(this, loc);   // подсказки шагами и тенью (FR-09)
                                             // В коридоре у кабинета ещё стоят. В дверь заходят следующим шагом.
         if (loc.Id != LocationId.PlayerOffice)
-            decisionTimer = PersonalWait(loc.Id == LocationId.OfficeEntrance
-            ? DoorApproachSeconds()
-            : StaySeconds());
+            decisionTimer = isWatcher ? watcherSecondsPerCamera : PersonalWait(
+                loc.Id == LocationId.OfficeEntrance ? DoorApproachSeconds() : StaySeconds());
         if (loc.Id == LocationId.PlayerOffice)
         {
             StartWaitingAtDoor();

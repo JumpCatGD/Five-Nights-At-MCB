@@ -3230,6 +3230,7 @@ MonoBehaviour:
   spawnLetter: 3
   startLocation: 10
   isWatcher: 1
+  watcherSecondsPerCamera: 7
   route: 0a0000000700000004000000020000000100000008000000
   jumpscare: {fileID: 6900256364726767626, guid: afd71fd25696d2f47b5ca395f5e96591, type: 3}
   jumpscareSound: {fileID: 8300000, guid: fc2cb9b1a2c59194f8f0909f9161b7d8, type: 3}
