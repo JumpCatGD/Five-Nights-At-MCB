@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,19 +8,20 @@ public class NightCameraFeed : MonoBehaviour
 {
     public static NightCameraFeed Instance { get; private set; }
 
+    // Кнопки Cam 1..11. Комнаты и позы не переставлять: номер камеры — только этот порядок.
     static readonly LocationId[] Cameras =
     {
-        LocationId.CycleRoom,
-        LocationId.Office413,
-        LocationId.Corridor4F,
-        LocationId.PassageRight,
-        LocationId.Stairs3,
-        LocationId.Elevator4,
-        LocationId.Stairs2,
-        LocationId.Stairs1,
-        LocationId.Corridor2F,
-        LocationId.PassageLeft,
-        LocationId.OfficeEntrance,
+        LocationId.CycleRoom,      // 1 компьютерный класс
+        LocationId.Office413,      // 2 кабинет
+        LocationId.Elevator4,      // 3 лифт
+        LocationId.PassageRight,   // 4 коридор
+        LocationId.PassageLeft,    // 5 коридор
+        LocationId.Stairs1,        // 6 лестница
+        LocationId.Stairs2,        // 7 лестница
+        LocationId.Stairs3,        // 8 лестница
+        LocationId.Corridor4F,     // 9 холл
+        LocationId.Corridor2F,     // 10 холл у щитка
+        LocationId.OfficeEntrance, // 11 проём у лифта
     };
 
     readonly Dictionary<LocationId, Location> locations = new();
@@ -41,6 +43,7 @@ public class NightCameraFeed : MonoBehaviour
 
     public bool IsReady => ready;
     public int CurrentIndex => index;
+    public LocationId CurrentLocation => Cameras[index];
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void StartWithOffice()
@@ -173,6 +176,7 @@ public class NightCameraFeed : MonoBehaviour
 
     void Bind(Scene scene)
     {
+        ready = false;
         foreach (GameObject root in scene.GetRootGameObjects())
         {
             if (root.CompareTag("MainCamera") || root.name == "Darkness")
@@ -188,9 +192,40 @@ public class NightCameraFeed : MonoBehaviour
 
         teachers.Clear();
         teachers.AddRange(FindObjectsByType<Teacher>(FindObjectsInactive.Exclude, FindObjectsSortMode.None));
-        ready = locations.Count > 0;
+        StartCoroutine(PrepareCameraTextures());
+    }
 
-        if (open)
+    IEnumerator PrepareCameraTextures()
+    {
+        var textures = new HashSet<Texture>();
+        foreach (Location location in locations.Values)
+        {
+            SpriteRenderer renderer = location.GetComponent<SpriteRenderer>();
+            if (renderer != null && renderer.sprite != null)
+                textures.Add(renderer.sprite.texture);
+        }
+        foreach (Teacher teacher in teachers)
+        {
+            if (teacher != null && teacher.Portrait != null)
+                textures.Add(teacher.Portrait.texture);
+        }
+
+        int warmedThisFrame = 0;
+        foreach (Texture texture in textures)
+        {
+            if (texture == null)
+                continue;
+            RenderTexture target = RenderTexture.GetTemporary(4, 4);
+            Graphics.Blit(texture, target);
+            RenderTexture.ReleaseTemporary(target);
+            if (++warmedThisFrame < 2)
+                continue;
+            warmedThisFrame = 0;
+            yield return null;
+        }
+        yield return new WaitForEndOfFrame();
+        ready = locations.Count > 0;
+        if (open && ready)
             Open();
     }
 

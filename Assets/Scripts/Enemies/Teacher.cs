@@ -20,6 +20,7 @@ public class Teacher : MonoBehaviour
 
     [Tooltip("Включить для преподавателя Г (стартует в кабинете 413)")]
     [SerializeField] private bool isWatcher;
+    [SerializeField, Min(0.1f)] private float watcherSecondsPerCamera = 7f;
 
     [Tooltip("Фиксированный маршрут. Преподаватель идёт по нему по порядку, без случайных соседей.")]
     [SerializeField] private LocationId[] route;
@@ -140,18 +141,29 @@ public class Teacher : MonoBehaviour
     ? settings.travelTimePerRoom / settings.watcherSpeedMultiplier
     : settings.travelTimePerRoom;
 
-    // Сколько секунд стоять на локации. Ночь 1 долгая, к шестой пауза короткая.
+    // Сколько секунд стоять на локации. Ночь 1 долгая, к шестой пауза короче, но не мгновенная.
     private float StaySeconds()
     {
         int night = 1;
         if (GameManager.Instance != null)
             night = Mathf.Max(1, GameManager.Instance.NightNumber);
 
-        float t = Mathf.Clamp01((night - 1) / 5f);
-        float stay = Mathf.Lerp(36f, 6f, t);
+        int aggression = settings != null ? settings.GetAggression(night) : 3;
+        float t = Mathf.Clamp01((aggression - 3) / 15f);
+        float stay = Mathf.Lerp(40f, 12f, t);
         if (isWatcher)
             stay /= Mathf.Max(1f, settings.watcherSpeedMultiplier);
         return stay;
+    }
+
+    private float NightPressure()
+    {
+        int night = 1;
+        if (GameManager.Instance != null)
+            night = Mathf.Max(1, GameManager.Instance.NightNumber);
+
+        int aggression = settings != null ? settings.GetAggression(night) : 3;
+        return Mathf.Clamp01((aggression - 3) / 15f);
     }
 
     // Своя пауза у каждого: двое на одной локации не уходят в один момент.
@@ -236,7 +248,7 @@ public class Teacher : MonoBehaviour
 
         cameFrom = null;
         target = null;
-        decisionTimer = PersonalWait(StaySeconds());
+        decisionTimer = isWatcher ? watcherSecondsPerCamera : PersonalWait(StaySeconds());
 
         Place(graph.Get(startLocation));
         State = TeacherState.Idle;
@@ -396,13 +408,12 @@ public class Teacher : MonoBehaviour
     //кислюк
     private void ThinkWatcher()
     {
-        // Сидит в кабинете 413, пока за его камерой следят. Дальше идёт по своему маршруту.
-        if (Current.Id == LocationId.Office413 &&
-        player.SecondsSinceCameraViewed(LocationId.Office413) < settings.cameraNeglectSeconds)
+        // Преподаватель Г двигается только при полной шкале подозрения.
+        if (LaptopCoding.Instance == null || !LaptopCoding.Instance.IsFullySuspicious)
             return;
         decisionTimer -= Time.deltaTime;
         if (decisionTimer > 0f) return;
-        decisionTimer = PersonalWait(StaySeconds());
+        decisionTimer = watcherSecondsPerCamera;
         TryAdvance();
     }
     // Из прохода у кабинета скримера нет. Скример только после шага в саму дверь.
@@ -446,9 +457,8 @@ public class Teacher : MonoBehaviour
         approaches.NotifyStep(this, loc);   // подсказки шагами и тенью (FR-09)
                                             // В коридоре у кабинета ещё стоят. В дверь заходят следующим шагом.
         if (loc.Id != LocationId.PlayerOffice)
-            decisionTimer = PersonalWait(loc.Id == LocationId.OfficeEntrance
-            ? DoorApproachSeconds()
-            : StaySeconds());
+            decisionTimer = isWatcher ? watcherSecondsPerCamera : PersonalWait(
+                loc.Id == LocationId.OfficeEntrance ? DoorApproachSeconds() : StaySeconds());
         if (loc.Id == LocationId.PlayerOffice)
         {
             StartWaitingAtDoor();
@@ -466,7 +476,8 @@ public class Teacher : MonoBehaviour
     {
         State = TeacherState.AtDoor;
         float roll = rng != null ? (float)rng.NextDouble() : 0.5f;
-        doorTimer = 10f + roll * 5f;
+        float pressure = NightPressure();
+        doorTimer = Mathf.Lerp(12f, 8f, pressure) + roll * Mathf.Lerp(4f, 3f, pressure);
         lightHits = 0;
         lightWasOn = false;
         flashesNeeded = 3 + (int)spawnLetter % 3;
