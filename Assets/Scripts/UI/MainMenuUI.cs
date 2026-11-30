@@ -29,10 +29,17 @@ public class MainMenuUI : MonoBehaviour
     private void Start()
     {
         int savedNight = PlayerPrefs.GetInt("CurrentNight", 1);
+        bool canContinue = savedNight > 1;
 
         if (continueButton != null)
         {
-            continueButton.interactable = savedNight > 1;
+            continueButton.interactable = canContinue;
+
+            TextMeshProUGUI buttonText = continueButton.GetComponentInChildren<TextMeshProUGUI>();
+            if (buttonText != null)
+            {
+                buttonText.color = canContinue ? Color.white : Color.gray;
+            }
         }
     }
 

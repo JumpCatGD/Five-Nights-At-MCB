@@ -20,6 +20,8 @@ public class OfficeDoorPeek : MonoBehaviour
     bool flashlightPoseSaved;
     PlayerStatusStub player;
 
+    private SpriteRenderer doorDarknessOverlay;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void StartInOffice()
     {
@@ -55,10 +57,16 @@ public class OfficeDoorPeek : MonoBehaviour
         face.transform.SetParent(transform, false);
         screamer = face.AddComponent<SpriteRenderer>();
         screamer.enabled = false;
+
+        GameObject overlayObj = GameObject.Find("12"); 
+        if (overlayObj != null)
+            doorDarknessOverlay = overlayObj.GetComponent<SpriteRenderer>();
     }
 
     void LateUpdate()
     {
+
+      
         if (player == null)
             player = FindAnyObjectByType<PlayerStatusStub>();
 
@@ -92,6 +100,12 @@ public class OfficeDoorPeek : MonoBehaviour
 
         if (beam != null)
             beam.enabled = false;
+
+        if (doorDarknessOverlay != null)
+        {
+            // Спрайт висит, пока виден офис (show) И кнопка мыши на двери НЕ зажата (!doorLight)
+            doorDarknessOverlay.enabled = show && !doorLight;
+        }
     }
 
     // На камерах фонарик — это FlashlightOverlay. В офисе свет рисует EdgeCameraPan.

@@ -91,7 +91,7 @@ public class OfficeAudio : MonoBehaviour
             return;
 
         if (lastCameraIndex >= 0 && index != lastCameraIndex)
-            Play(cameraToggle);
+            Play(cameraToggle,0.4f);
         lastCameraIndex = index;
     }
 
@@ -130,10 +130,10 @@ public class OfficeAudio : MonoBehaviour
         }
     }
 
-    private void Play(AudioClip clip)
+    private void Play(AudioClip clip, float volumeScale=1f)
     {
-        if (clip != null)
-            effects.PlayOneShot(clip);
+        if (clip != null && effects !=null)
+            effects.PlayOneShot(clip, volumeScale);
     }
 
     private void OnDisable()
