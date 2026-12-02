@@ -169,8 +169,8 @@ MonoBehaviour:
   newSprite: {fileID: 3960779657693531902, guid: dc8c13b5fbedb6b4295a47a72f7b6fd3, type: 3}
   clickSound: {fileID: 8300000, guid: 073f0d21392044c40bd141c57d2a5564, type: 3}
   duration: 1
-  offsetX: 3
-  offsetY: 0
+  offsetX: 3.15
+  offsetY: 0.15
 --- !u!82 &12345686
 AudioSource:
   m_ObjectHideFlags: 0

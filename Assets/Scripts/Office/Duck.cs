@@ -10,8 +10,8 @@ public class Duck : MonoBehaviour
     public Sprite newSprite;
     public AudioClip clickSound;
     public float duration = 1.0f;
-    public float offsetX = 1.0f;
-    public float offsetY = 0.0f;
+    public float offsetX = 3.15f;
+    public float offsetY = 0.15f;
 
     private SpriteRenderer spriteRenderer;
     private AudioSource audioSource;
