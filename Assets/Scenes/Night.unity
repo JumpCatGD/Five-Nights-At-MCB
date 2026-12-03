@@ -1866,6 +1866,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   settings: {fileID: 11400000, guid: ddf8bb9a602c6d44ebe0858114aa8c63, type: 2}
+  tasksByNight: 05000000060000000700000008000000090000000a000000
+  earliestTaskCompletionFraction: 0.5
   jumpscareSound: {fileID: 8300000, guid: 26760eddb37b20d4f9eba14ff49cf5c8, type: 3}
   jumpscareVolume: 1
 --- !u!4 &834618276

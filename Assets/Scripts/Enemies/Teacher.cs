@@ -181,6 +181,8 @@ public class Teacher : MonoBehaviour
     {
         if (sprite == null) sprite = GetComponent(typeof(SpriteRenderer)) as SpriteRenderer;
         homeParent = transform.parent;
+        if (sprite != null && NightCameraFeed.Instance != null)
+            sprite.enabled = false;
     }
 
     // Лицо из кадра «в двери» совмещается с картинкой офиса: оно нарисовано у правого края.
@@ -270,7 +272,8 @@ public class Teacher : MonoBehaviour
         if (sprite == null) sprite = GetComponent(typeof(SpriteRenderer)) as SpriteRenderer;
         ApplySprite(loc.Id);
         AlignOverlay(loc);
-        if (sprite != null) sprite.enabled = true;
+        if (sprite != null && NightCameraFeed.Instance == null)
+            sprite.enabled = true;
     }
 
     private void AlignOverlay(Location loc)

@@ -13,32 +13,173 @@ public class LaptopCoding : MonoBehaviour
     [SerializeField, Min(0f)] private float manualRecoveryPerSecond = 1.5f;
     [SerializeField, Min(0f)] private float aiSuspicionPerSecond = 4f;
     [SerializeField, Min(0f)] private float manualCharactersPerSecond = 8f;
-    [SerializeField, Min(0f)] private float aiCharactersPerSecond = 32f;
+    [SerializeField, Min(0f)] private float aiCharactersPerSecond = 24f;
+    [SerializeField] private Sprite warningSprite;
+    [SerializeField] private TMP_FontAsset uiFont;
 
-    private const string SampleCode =
-        "using UnityEngine;\n\n" +
-        "public class NightProgram : MonoBehaviour\n" +
+    private static readonly string[] Programs =
+    {
+        "using System.Collections.Generic;\n\n" +
+        "public static class BracketCheck\n" +
         "{\n" +
-        "    private float progress;\n\n" +
-        "    void Update()\n" +
+        "    public static bool IsBalanced(string text)\n" +
         "    {\n" +
-        "        progress += Time.deltaTime;\n" +
-        "        if (progress > 10f)\n" +
-        "            Debug.Log(\"Almost done\");\n" +
+        "        var opened = new Stack<char>();\n" +
+        "        foreach (char symbol in text)\n" +
+        "        {\n" +
+        "            if (symbol == '(' || symbol == '[')\n" +
+        "            {\n" +
+        "                opened.Push(symbol);\n" +
+        "                continue;\n" +
+        "            }\n" +
+        "            if (symbol != ')' && symbol != ']')\n" +
+        "                continue;\n" +
+        "            if (opened.Count == 0)\n" +
+        "                return false;\n" +
+        "            char left = opened.Pop();\n" +
+        "            if (symbol == ')' && left != '(')\n" +
+        "                return false;\n" +
+        "            if (symbol == ']' && left != '[')\n" +
+        "                return false;\n" +
+        "        }\n" +
+        "        return opened.Count == 0;\n" +
         "    }\n" +
-        "}\n\n";
+        "}\n\n",
+
+        "using System.Collections.Generic;\n\n" +
+        "public static class PrimeNumbers\n" +
+        "{\n" +
+        "    public static List<int> UpTo(int limit)\n" +
+        "    {\n" +
+        "        var primes = new List<int>();\n" +
+        "        if (limit < 2) return primes;\n" +
+        "        var composite = new bool[limit + 1];\n" +
+        "        for (int number = 2; number <= limit; number++)\n" +
+        "        {\n" +
+        "            if (composite[number]) continue;\n" +
+        "            primes.Add(number);\n" +
+        "            if (number > limit / number) continue;\n" +
+        "            for (int multiple = number * number;\n" +
+        "                 multiple <= limit;\n" +
+        "                 multiple += number)\n" +
+        "            {\n" +
+        "                composite[multiple] = true;\n" +
+        "            }\n" +
+        "        }\n" +
+        "        return primes;\n" +
+        "    }\n" +
+        "}\n\n",
+
+        "using System;\n\n" +
+        "public static class PalindromeTask\n" +
+        "{\n" +
+        "    public static bool Check(string input)\n" +
+        "    {\n" +
+        "        if (input == null)\n" +
+        "            throw new ArgumentNullException(nameof(input));\n" +
+        "        int left = 0;\n" +
+        "        int right = input.Length - 1;\n" +
+        "        while (left < right)\n" +
+        "        {\n" +
+        "            if (!char.IsLetterOrDigit(input[left]))\n" +
+        "            {\n" +
+        "                left++;\n" +
+        "                continue;\n" +
+        "            }\n" +
+        "            if (!char.IsLetterOrDigit(input[right]))\n" +
+        "            {\n" +
+        "                right--;\n" +
+        "                continue;\n" +
+        "            }\n" +
+        "            if (char.ToLowerInvariant(input[left]) !=\n" +
+        "                char.ToLowerInvariant(input[right]))\n" +
+        "                return false;\n" +
+        "            left++;\n" +
+        "            right--;\n" +
+        "        }\n" +
+        "        return true;\n" +
+        "    }\n" +
+        "}\n\n",
+
+        "using System.Collections.Generic;\n\n" +
+        "public static class ShortestRoute\n" +
+        "{\n" +
+        "    public static int Distance(\n" +
+        "        List<int>[] roads, int start, int finish)\n" +
+        "    {\n" +
+        "        var distance = new int[roads.Length];\n" +
+        "        for (int i = 0; i < distance.Length; i++)\n" +
+        "            distance[i] = -1;\n" +
+        "        var queue = new Queue<int>();\n" +
+        "        queue.Enqueue(start);\n" +
+        "        distance[start] = 0;\n" +
+        "        while (queue.Count > 0)\n" +
+        "        {\n" +
+        "            int node = queue.Dequeue();\n" +
+        "            if (node == finish)\n" +
+        "                return distance[node];\n" +
+        "            foreach (int next in roads[node])\n" +
+        "            {\n" +
+        "                if (distance[next] >= 0) continue;\n" +
+        "                distance[next] = distance[node] + 1;\n" +
+        "                queue.Enqueue(next);\n" +
+        "            }\n" +
+        "        }\n" +
+        "        return -1;\n" +
+        "    }\n" +
+        "}\n\n",
+
+        "using System;\n" +
+        "using System.Collections.Generic;\n\n" +
+        "public static class WordFrequency\n" +
+        "{\n" +
+        "    public static Dictionary<string, int> Count(\n" +
+        "        string text)\n" +
+        "    {\n" +
+        "        var result = new Dictionary<string, int>(\n" +
+        "            StringComparer.OrdinalIgnoreCase);\n" +
+        "        var word = new System.Text.StringBuilder();\n" +
+        "        foreach (char symbol in text)\n" +
+        "        {\n" +
+        "            if (char.IsLetter(symbol))\n" +
+        "            {\n" +
+        "                word.Append(symbol);\n" +
+        "                continue;\n" +
+        "            }\n" +
+        "            AddWord(word, result);\n" +
+        "        }\n" +
+        "        AddWord(word, result);\n" +
+        "        return result;\n" +
+        "    }\n\n" +
+        "    private static void AddWord(\n" +
+        "        System.Text.StringBuilder word,\n" +
+        "        Dictionary<string, int> result)\n" +
+        "    {\n" +
+        "        if (word.Length == 0) return;\n" +
+        "        string key = word.ToString();\n" +
+        "        result.TryGetValue(key, out int count);\n" +
+        "        result[key] = count + 1;\n" +
+        "        word.Clear();\n" +
+        "    }\n" +
+        "}\n\n"
+    };
 
     private TextMeshProUGUI codeLabel;
+    private TextMeshProUGUI taskLabel;
     private TextMeshProUGUI warningLabel;
     private TextMeshProUGUI aiLabel;
     private TextMeshProUGUI suspicionLabel;
-    private TMP_FontAsset uiFont;
     private Image suspicionFill;
+    private Image warningIcon;
+    private float warningPhase;
     private bool writingHeld;
     private bool aiEnabled;
     private float characterProgress;
     private int visibleCharacters;
     private int blockNumber;
+    private int programIndex = -1;
+    private string currentProgram;
+    private GameManager taskManager;
     private string writtenCode = "";
     private float inactiveSeconds;
     private float aiPhaseRemaining;
@@ -50,6 +191,8 @@ public class LaptopCoding : MonoBehaviour
     public float Suspicion { get; private set; }
     public bool IsFullySuspicious => Suspicion >= 100f;
     public bool IsWriting => writingHeld && laptopScreen != null && laptopScreen.activeInHierarchy;
+    public int CompletedTasks => blockNumber;
+    public int TaskNight { get; private set; }
 
     private void Awake()
     {
@@ -59,7 +202,9 @@ public class LaptopCoding : MonoBehaviour
             return;
         }
         Instance = this;
-        uiFont = TMP_FontAsset.CreateFontAsset("Arial", "Regular");
+        SelectNextProgram();
+        if (uiFont == null)
+            uiFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/HomeVideo-Regular SDF");
         if (laptopScreen != null)
             BuildInterface();
         NextAiPhase();
@@ -86,7 +231,12 @@ public class LaptopCoding : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
+        GameManager manager = GameManager.Instance;
+        if (manager != null && manager.State == GameState.Playing
+            && (taskManager != manager || TaskNight != manager.NightNumber))
+            ResetForNight(manager);
+
+        if (manager != null && manager.State != GameState.Playing)
             return;
 
         if (laptopScreen == null || !laptopScreen.activeInHierarchy)
@@ -139,6 +289,45 @@ public class LaptopCoding : MonoBehaviour
         UpdateSuspicionDisplay();
     }
 
+    public void ResetForNight(GameManager manager)
+    {
+        taskManager = manager;
+        TaskNight = manager.NightNumber;
+        blockNumber = 0;
+        visibleCharacters = 0;
+        programIndex = -1;
+        SelectNextProgram();
+        characterProgress = 0f;
+        writtenCode = "";
+        writingHeld = false;
+        aiEnabled = false;
+        inactiveSeconds = 0f;
+        Suspicion = 0f;
+        warningPhase = 0f;
+        helpProgress = 0f;
+        helpRequested = 0;
+        helpRepetitions = 0;
+        if (codeLabel != null)
+            codeLabel.text = "";
+        if (warningLabel != null)
+            warningLabel.gameObject.SetActive(false);
+        if (aiLabel != null)
+            aiLabel.text = "ИИ: ВЫКЛ";
+        UpdateTaskDisplay();
+        UpdateSuspicionDisplay();
+    }
+
+    private void UpdateTaskDisplay()
+    {
+        if (taskLabel == null)
+            return;
+
+        int target = taskManager != null ? taskManager.TaskTarget : 5;
+        taskLabel.text = blockNumber >= target
+            ? $"ЗАДАНИЯ: {blockNumber}/{target}  |  ДОСРОЧНОЕ ЗАВЕРШЕНИЕ ПОСЛЕ 3 AM"
+            : $"ЗАДАНИЯ: {blockNumber}/{target}  |  ПРОГРАММА: {visibleCharacters * 100 / currentProgram.Length}%";
+    }
+
     private void UpdateSuspicionDisplay()
     {
         if (suspicionFill != null)
@@ -147,6 +336,29 @@ public class LaptopCoding : MonoBehaviour
             suspicionFill.color = Color.Lerp(new Color(0.25f, 0.8f, 0.35f), Color.red, Suspicion / 100f);
             suspicionLabel.text = $"ПОДОЗРЕНИЕ: {Mathf.CeilToInt(Suspicion)}%";
         }
+
+        if (warningIcon == null)
+            return;
+
+        bool laptopOpen = laptopScreen != null && laptopScreen.activeInHierarchy;
+        if (Suspicion <= 70f)
+        {
+            warningPhase = 0f;
+            warningIcon.enabled = false;
+            return;
+        }
+
+        if (IsFullySuspicious)
+        {
+            warningIcon.enabled = !laptopOpen;
+            return;
+        }
+
+        float progress = Mathf.InverseLerp(70f, 100f, Suspicion);
+        float period = Mathf.Lerp(1.2f, 0.16f, progress);
+        warningPhase = (warningPhase + Time.deltaTime / period) % 1f;
+        warningIcon.enabled = !laptopOpen
+            && warningPhase < Mathf.Lerp(0.45f, 0.9f, progress);
     }
 
     private void DrawHelp(float dt)
@@ -191,23 +403,37 @@ public class LaptopCoding : MonoBehaviour
         aiPhaseRemaining = aiBurst ? Random.Range(2f, 4f) : Random.Range(4f, 8f);
     }
 
+    private void SelectNextProgram()
+    {
+        int next = Random.Range(0, Programs.Length);
+        if (next == programIndex)
+            next = (next + Random.Range(1, Programs.Length)) % Programs.Length;
+        programIndex = next;
+        currentProgram = Programs[next];
+    }
+
     private void DrawCharacters(int count)
     {
         if (count <= 0 || codeLabel == null)
             return;
 
-        while (count > 0)
+        int target = taskManager != null ? taskManager.TaskTarget : 5;
+        while (count > 0 && blockNumber < target)
         {
-            int available = SampleCode.Length - visibleCharacters;
+            int available = currentProgram.Length - visibleCharacters;
             int take = Mathf.Min(count, available);
-            writtenCode += SampleCode.Substring(visibleCharacters, take);
+            writtenCode += currentProgram.Substring(visibleCharacters, take);
             visibleCharacters += take;
             count -= take;
-            if (visibleCharacters == SampleCode.Length)
+            if (visibleCharacters == currentProgram.Length)
             {
                 visibleCharacters = 0;
                 blockNumber++;
-                writtenCode += $"// task {blockNumber + 1}\n";
+                if (blockNumber < target)
+                {
+                    writtenCode += $"// task {blockNumber + 1}\n";
+                    SelectNextProgram();
+                }
             }
         }
 
@@ -220,18 +446,23 @@ public class LaptopCoding : MonoBehaviour
             break;
         }
         codeLabel.text = writtenCode;
+        UpdateTaskDisplay();
     }
 
     private void BuildInterface()
     {
         RectTransform root = laptopScreen.transform as RectTransform;
-        warningLabel = Label("TooLate", root, new Vector2(90f, -155f),
+        warningLabel = Label("TooLate", root, new Vector2(90f, -120f),
             new Vector2(1600f, 50f), 40f, "СЛИШКОМ ПОЗДНО...");
         warningLabel.color = Color.red;
         warningLabel.gameObject.SetActive(false);
 
-        codeLabel = Label("WrittenCode", root, new Vector2(90f, -225f),
-            new Vector2(1700f, 550f), 28f, "");
+        taskLabel = Label("TaskProgress", root, new Vector2(90f, -195f),
+            new Vector2(1700f, 50f), 30f, "");
+        UpdateTaskDisplay();
+
+        codeLabel = Label("WrittenCode", root, new Vector2(90f, -270f),
+            new Vector2(1700f, 500f), 28f, "");
         codeLabel.alignment = TextAlignmentOptions.TopLeft;
         codeLabel.textWrappingMode = TextWrappingModes.NoWrap;
         codeLabel.overflowMode = TextOverflowModes.Truncate;
@@ -254,6 +485,15 @@ public class LaptopCoding : MonoBehaviour
         var fillRect = (RectTransform)suspicionFill.transform;
         Stretch(fillRect);
         fillRect.anchorMax = new Vector2(0f, 1f);
+
+        if (warningSprite != null)
+        {
+            warningIcon = Panel("SuspicionWarning", transform, new Vector2(40f, 40f),
+                new Vector2(96f, 96f), Color.white);
+            warningIcon.sprite = warningSprite;
+            warningIcon.preserveAspect = true;
+            warningIcon.enabled = false;
+        }
     }
 
     private static Image Panel(string name, Transform parent, Vector2 position, Vector2 size, Color color)
@@ -290,7 +530,7 @@ public class LaptopCoding : MonoBehaviour
             Stretch(rect);
         else
         {
-            bool topAligned = name == "WrittenCode" || name == "TooLate";
+            bool topAligned = name == "WrittenCode" || name == "TooLate" || name == "TaskProgress";
             rect.anchorMin = rect.anchorMax = topAligned ? new Vector2(0f, 1f) : Vector2.zero;
             rect.pivot = topAligned ? new Vector2(0f, 1f) : Vector2.zero;
             rect.anchoredPosition = position;

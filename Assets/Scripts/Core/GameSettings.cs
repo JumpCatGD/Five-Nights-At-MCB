@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameSettings : ScriptableObject
 {
     [Header("Ночи (FR-03)")]
-    [Min(1)] public int totalNights = 6;
+    [Min(1)] public int totalNights = 5;
     [Min(1)] public int startingNight = 1;
 
     [Header("Время (FR-01)")]

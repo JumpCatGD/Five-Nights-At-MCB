@@ -1,119 +1,118 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Video;
 
-// Видео помех поверх картинки камеры. Обычно почти прозрачное.
-// На переключении камеры на несколько миллисекунд показывается целиком.
+// Процедурные аналоговые помехи поверх открытого монитора камер.
 public class CameraStaticOverlay : MonoBehaviour
 {
-    const float BurstSeconds = 0.08f;
-    const float VeilAlpha = 0.015f;
+    const float BurstSeconds = 0.16f;
 
-    VideoClip clip;
-    VideoPlayer player;
-    RenderTexture texture;
     Canvas canvas;
     RawImage image;
+    RawImage transitionImage;
+    Material material;
+    Material transitionMaterial;
+    float burstStart;
     float burstUntil;
     bool missingLogged;
 
     public void Burst(float seconds = BurstSeconds)
     {
-        EnsurePlayer();
-        float until = Time.unscaledTime + seconds;
-        if (until > burstUntil)
-            burstUntil = until;
+        float now = Time.unscaledTime;
+        if (now + seconds <= burstUntil)
+            return;
+
+        burstStart = now;
+        burstUntil = now + seconds;
     }
 
-    public void Present(bool visible)
+    public void Present(bool visible, float transition = 0f)
     {
-        EnsurePlayer();
-        bool alive = visible && player != null && image != null;
-        if (canvas != null)
-            canvas.enabled = alive;
-        if (!alive)
+        if (!visible)
         {
-            if (player != null && player.isPlaying)
-                player.Pause();
+            if (image != null)
+                image.enabled = false;
+            if (transitionImage != null)
+                transitionImage.enabled = false;
             return;
         }
 
-        if (!player.isPlaying)
-            player.Play();
-
-        bool hard = Time.unscaledTime < burstUntil;
-        Color color = Color.white;
-        color.a = hard ? 1f : VeilAlpha;
-        image.color = color;
-        image.texture = texture;
-    }
-
-    void EnsurePlayer()
-    {
-        if (player != null)
+        EnsureOverlay();
+        if (image == null || transitionImage == null)
             return;
 
-        if (clip == null)
-            clip = Resources.Load<VideoClip>("CameraNoise");
-        if (clip == null)
+        image.enabled = true;
+        float remaining = burstUntil - Time.unscaledTime;
+        float duration = burstUntil - burstStart;
+        float burst = remaining > 0f && duration > 0f
+            ? Mathf.Clamp01(remaining / duration)
+            : 0f;
+        transitionImage.enabled = burst > 0f || transition > 0f;
+        if (transitionImage.enabled)
+        {
+            transitionMaterial.SetFloat("_Burst", burst);
+            transitionMaterial.SetFloat("_Transition", transition);
+        }
+    }
+
+    void EnsureOverlay()
+    {
+        if (canvas != null && image != null && transitionImage != null)
+            return;
+
+        Shader shader = Resources.Load<Shader>("CameraStatic");
+        if (shader == null)
         {
             if (!missingLogged)
             {
                 missingLogged = true;
-                Debug.LogWarning("Не найдено видео помех CameraNoise");
+                Debug.LogWarning("Не найден шейдер помех CameraStatic");
             }
             return;
         }
 
-        texture = new RenderTexture(1280, 720, 0);
-        texture.Create();
-
-        var host = new GameObject("CameraNoisePlayer");
-        player = host.AddComponent<VideoPlayer>();
-        player.playOnAwake = false;
-        player.isLooping = true;
-        player.waitForFirstFrame = false;
-        player.skipOnDrop = true;
-        player.audioOutputMode = VideoAudioOutputMode.None;
-        player.renderMode = VideoRenderMode.RenderTexture;
-        player.aspectRatio = VideoAspectRatio.Stretch;
-        player.targetTexture = texture;
-        player.clip = clip;
-        player.Play();
-
+        material = new Material(shader);
+        transitionMaterial = new Material(shader);
         var canvasObject = new GameObject("CameraNoiseCanvas");
         canvas = canvasObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 20;
-        var scaler = canvasObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
 
         var imageObject = new GameObject("Noise");
         imageObject.transform.SetParent(canvasObject.transform, false);
         image = imageObject.AddComponent<RawImage>();
-        image.texture = texture;
+        image.texture = Texture2D.whiteTexture;
+        image.material = material;
         image.raycastTarget = false;
-        image.color = new Color(1f, 1f, 1f, VeilAlpha);
+        image.enabled = false;
 
         RectTransform rect = image.rectTransform;
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
-        canvas.enabled = false;
+
+        var transitionObject = new GameObject("TransitionNoise");
+        transitionObject.transform.SetParent(canvasObject.transform, false);
+        transitionImage = transitionObject.AddComponent<RawImage>();
+        transitionImage.texture = Texture2D.whiteTexture;
+        transitionImage.material = transitionMaterial;
+        transitionImage.raycastTarget = false;
+        transitionImage.enabled = false;
+
+        RectTransform transitionRect = transitionImage.rectTransform;
+        transitionRect.anchorMin = Vector2.zero;
+        transitionRect.anchorMax = Vector2.one;
+        transitionRect.offsetMin = Vector2.zero;
+        transitionRect.offsetMax = Vector2.zero;
     }
 
     void OnDestroy()
     {
-        if (player != null)
-            Destroy(player.gameObject);
         if (canvas != null)
             Destroy(canvas.gameObject);
-        if (texture != null)
-        {
-            texture.Release();
-            Destroy(texture);
-        }
+        if (material != null)
+            Destroy(material);
+        if (transitionMaterial != null)
+            Destroy(transitionMaterial);
     }
 }

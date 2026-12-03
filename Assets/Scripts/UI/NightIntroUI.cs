@@ -35,7 +35,7 @@ public class NightIntroUI : MonoBehaviour
     void Awake()
     {
         int night = Mathf.Max(1, PlayerPrefs.GetInt("CurrentNight", 1));
-        label = "Night " + night + "\n12 pm";
+        label = "Night " + night + "\n12 AM";
         BuildTitle();
     }
 

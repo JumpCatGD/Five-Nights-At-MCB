@@ -12,8 +12,11 @@ public class Duck : MonoBehaviour
     public float duration = 1.0f;
     public float offsetX = 3.15f;
     public float offsetY = 0.15f;
+    [SerializeField] private GameObject cameraView;
+    [SerializeField] private GameObject laptopScreen;
 
     private SpriteRenderer spriteRenderer;
+    private SpriteRenderer officeRenderer;
     private AudioSource audioSource;
     private Collider2D col;
     private Sprite originalSprite;
@@ -25,13 +28,21 @@ public class Duck : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
         col = GetComponent<Collider2D>();
+        officeRenderer = transform.parent != null ? transform.parent.GetComponent<SpriteRenderer>() : null;
         originalSprite = spriteRenderer.sprite;
         originalPosition = transform.position;
     }
 
     void Update()
     {
-        if (isClicked || Mouse.current == null) return;
+        bool inOffice = officeRenderer != null && officeRenderer.enabled
+            && (cameraView == null || !cameraView.activeInHierarchy)
+            && (laptopScreen == null || !laptopScreen.activeInHierarchy)
+            && GameManager.Instance != null && GameManager.Instance.State == GameState.Playing;
+        spriteRenderer.enabled = inOffice;
+        col.enabled = inOffice;
+        if (!inOffice || isClicked || Mouse.current == null || Camera.main == null)
+            return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {

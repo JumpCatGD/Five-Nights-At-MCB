@@ -13,12 +13,12 @@ public class OfficeDoorPeek : MonoBehaviour
     SpriteRenderer beam;
     SpriteRenderer screamer;
     SpriteRenderer officeFlash;
-    [SerializeField] private Rect doorLightArea = new Rect(0.65f, 0.2f, 0.3f, 0.6f);
     Transform flashlightHome;
     Vector3 flashlightHomeScale;
     Color flashlightColor;
     bool flashlightPoseSaved;
     PlayerStatusStub player;
+    EdgeCameraPan officePan;
 
     private SpriteRenderer doorDarknessOverlay;
 
@@ -85,7 +85,9 @@ public class OfficeDoorPeek : MonoBehaviour
         SpriteRenderer office = officeObject != null ? officeObject.GetComponent<SpriteRenderer>() : null;
         bool show = office != null && office.enabled && office.sprite != null;
 
-        bool doorLight = show && FlashlightInput.IsHeldIn(doorLightArea, FlashlightInput.DoorArea);
+        if (officePan == null)
+            officePan = FindAnyObjectByType<EdgeCameraPan>();
+        bool doorLight = show && officePan != null && officePan.IsDoorLightOn;
         if (player != null && !doorLight)
             player.SetDoorLight(false);
 

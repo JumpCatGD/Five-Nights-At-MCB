@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private GameSettings settings;
+    [SerializeField] private int[] tasksByNight = { 5, 6, 7, 8, 9, 10 };
+    [SerializeField, Range(0f, 1f)] private float earliestTaskCompletionFraction = 0.5f;
 
     public event Action<GameState> StateChanged;
     public event Action<int> HourChanged;
@@ -28,6 +30,8 @@ public class GameManager : MonoBehaviour
     public GameState State { get; private set; } = GameState.Menu;
     public int NightNumber { get; private set; }
     public int CurrentHour { get; private set; }
+    public int TaskTarget => tasksByNight == null || tasksByNight.Length == 0
+        ? 5 : Mathf.Max(1, tasksByNight[Mathf.Clamp(NightNumber - 1, 0, tasksByNight.Length - 1)]);
 
     public System.Random Rng { get; private set; }
 
@@ -77,9 +81,21 @@ public class GameManager : MonoBehaviour
         {
             timer = TotalNightSeconds;
             CurrentHour = settings.hoursPerNight;
-            SetState(GameState.NightComplete);
-            SceneManager.LoadScene("WinScreen");
+            CompleteNight();
+            return;
         }
+
+        LaptopCoding coding = LaptopCoding.Instance;
+        if (coding != null && coding.TaskNight == NightNumber
+            && coding.CompletedTasks >= TaskTarget
+            && timer >= TotalNightSeconds * earliestTaskCompletionFraction)
+            CompleteNight();
+    }
+
+    private void CompleteNight()
+    {
+        SetState(GameState.NightComplete);
+        SceneManager.LoadScene("WinScreen");
     }
 
     public void StartNight(int number)
@@ -92,6 +108,8 @@ public class GameManager : MonoBehaviour
             ? new System.Random()
             : new System.Random(settings.randomSeed + NightNumber);
 
+        if (LaptopCoding.Instance != null)
+            LaptopCoding.Instance.ResetForNight(this);
         SetState(GameState.Playing);
         NightStarted?.Invoke(NightNumber);
         HourChanged?.Invoke(CurrentHour);
@@ -324,9 +342,6 @@ public class GameManager : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scareRoot.AddComponent(typeof(GraphicRaycaster));
-        canvas.renderMode = RenderMode.ScreenSpaceCamera;
-        canvas.worldCamera = Camera.main;
-        canvas.planeDistance = 1f;
 
         // 1. ������ ���
         var blackObject = new GameObject("Black");

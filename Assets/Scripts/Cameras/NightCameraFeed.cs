@@ -6,6 +6,9 @@ using UnityEngine.SceneManagement;
 // Подгружает сцену Night и показывает её живые камеры вместе с преподавателями.
 public class NightCameraFeed : MonoBehaviour
 {
+    const float MoveStaticSeconds = 0.28f;
+    const float MoveStaticFadeSeconds = 0.1f;
+
     public static NightCameraFeed Instance { get; private set; }
 
     // Кнопки Cam 1..11. Комнаты и позы не переставлять: номер камеры — только этот порядок.
@@ -26,6 +29,8 @@ public class NightCameraFeed : MonoBehaviour
 
     readonly Dictionary<LocationId, Location> locations = new();
     readonly List<Teacher> teachers = new();
+    readonly Dictionary<Teacher, LocationId> teacherLocations = new();
+    readonly Dictionary<LocationId, float> moveStaticUntil = new();
 
     struct RoomPose
     {
@@ -41,19 +46,31 @@ public class NightCameraFeed : MonoBehaviour
     bool ready;
     RoomPose shifted;
     CameraStaticOverlay staticOverlay;
+    EdgeCameraPan officePan;
     readonly HashSet<Teacher> seenOnCamera = new();
 
     public bool IsReady => ready;
     public int CurrentIndex => index;
     public LocationId CurrentLocation => Cameras[index];
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void RegisterOfficeScene()
+    {
+        SceneManager.sceneLoaded -= OnOfficeSceneLoaded;
+        SceneManager.sceneLoaded += OnOfficeSceneLoaded;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void StartWithOffice()
     {
-        if (SceneManager.GetActiveScene().name != "MainGame")
-            return;
+        if (SceneManager.GetActiveScene().name == "MainGame")
+            Ensure();
+    }
 
-        Ensure();
+    static void OnOfficeSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainGame")
+            Ensure();
     }
 
     public static NightCameraFeed Ensure()
@@ -99,12 +116,24 @@ public class NightCameraFeed : MonoBehaviour
     {
         if (!ready) return;
 
+        if (officePan == null)
+            officePan = FindAnyObjectByType<EdgeCameraPan>();
+
         LocationId viewed = Cameras[index];
         SpriteRenderer office = null;
         int doorSlot = 0;
         foreach (Teacher teacher in teachers)
         {
             if (teacher == null) continue;
+
+            if (teacher.Current != null)
+            {
+                LocationId current = teacher.Current.Id;
+                if (teacherLocations.TryGetValue(teacher, out LocationId previous)
+                    && previous != current)
+                    MarkMove(previous, current);
+                teacherLocations[teacher] = current;
+            }
 
             if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
             {
@@ -120,7 +149,9 @@ public class NightCameraFeed : MonoBehaviour
                     office = officeObject != null ? officeObject.GetComponent<SpriteRenderer>() : null;
                 }
 
-                if (office != null && office.enabled)
+                if (office != null && office.enabled && officePan != null
+                    && officePan.IsDoorLightOn
+                    && (BatteryEnergy.Instance == null || BatteryEnergy.Instance.HasPower))
                 {
                     teacher.ShowInOfficeDoor(office, doorSlot);
                     doorSlot++;
@@ -146,7 +177,21 @@ public class NightCameraFeed : MonoBehaviour
         if (staticOverlay != null)
         {
             bool playing = GameManager.Instance == null || GameManager.Instance.State == GameState.Playing;
-            staticOverlay.Present(open && playing);
+            float moveStatic = 0f;
+            if (moveStaticUntil.TryGetValue(viewed, out float until))
+                moveStatic = Mathf.Clamp01((until - Time.unscaledTime) / MoveStaticFadeSeconds);
+            staticOverlay.Present(open && playing, moveStatic);
+        }
+    }
+
+    void MarkMove(LocationId from, LocationId to)
+    {
+        float until = Time.unscaledTime + MoveStaticSeconds;
+        foreach (LocationId camera in Cameras)
+        {
+            if (camera != from && camera != to)
+                continue;
+            moveStaticUntil[camera] = until;
         }
     }
 
@@ -227,7 +272,14 @@ public class NightCameraFeed : MonoBehaviour
         }
 
         teachers.Clear();
+        teacherLocations.Clear();
+        moveStaticUntil.Clear();
         teachers.AddRange(FindObjectsByType<Teacher>(FindObjectsInactive.Exclude, FindObjectsSortMode.None));
+        foreach (Teacher teacher in teachers)
+        {
+            if (teacher != null)
+                teacher.SetVisibleOnMonitor(false);
+        }
         StartCoroutine(PrepareCameraTextures());
     }
 

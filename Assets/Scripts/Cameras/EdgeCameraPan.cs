@@ -7,6 +7,7 @@ public class EdgeCameraPan : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 3f;
     [SerializeField, Min(0f)] private float maxOffset = 2f;
     [SerializeField] private GameObject cameraView;
+    [SerializeField] private GameObject laptopScreen;
     [SerializeField] private Rect doorLightArea = new Rect(0.65f, 0.2f, 0.3f, 0.6f);
 
     private float startingX;
@@ -27,13 +28,13 @@ public class EdgeCameraPan : MonoBehaviour
         }
 
         bool camerasOpen = cameraView != null && cameraView.activeInHierarchy;
-        bool lookingAtDoor = transform.position.x >= startingX + maxOffset * 0.6f;
+        bool laptopOpen = laptopScreen != null && laptopScreen.activeInHierarchy;
         bool held = !camerasOpen
-            && lookingAtDoor
+            && !laptopOpen
             && FlashlightInput.IsHeldIn(doorLightArea, FlashlightInput.DoorArea);
         ShowDoorLight(held);
 
-        if (camerasOpen)
+        if (camerasOpen || laptopOpen)
             return;
 
         if (Mouse.current == null)

@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,15 +8,22 @@ public class BatteryEnergy : MonoBehaviour
 
     [SerializeField, Min(0f)] private float cameraDrainPerSecond = 0.55f;
     [SerializeField, Min(0f)] private float flashlightDrainPerSecond = 1.2f;
+    [SerializeField, Min(0f)] private float capacityLossPerNight = 5f;
     [SerializeField] private GameObject cameraView;
+    [SerializeField] private GameObject laptopScreen;
     [SerializeField] private CameraFlashlightHold cameraFlashlight;
     [SerializeField] private EdgeCameraPan officePan;
     [SerializeField] private ToggleCams cameraToggle;
     [SerializeField] private Image[] segments = new Image[4];
 
     private float charge = 100f;
-    private TextMeshProUGUI chargeLabel;
+    private float capacity = 100f;
     private GameManager subscribedManager;
+    private GameManager capacityManager;
+    private int capacityNight;
+    private RectTransform hudRect;
+    private Vector2 officePosition;
+    private Vector2 positionVelocity;
 
     public float Charge => charge;
     public bool HasPower => charge > 0f;
@@ -25,8 +31,24 @@ public class BatteryEnergy : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        CreateLabel();
-        UpdateLabel();
+        hudRect = (RectTransform)transform;
+        officePosition = hudRect.anchoredPosition;
+        UpdateSegments();
+    }
+
+    private void LateUpdate()
+    {
+        if (hudRect.parent is not RectTransform parent)
+            return;
+
+        Vector2 target = officePosition;
+        if (laptopScreen != null && laptopScreen.activeInHierarchy)
+            target.x = Mathf.Max(officePosition.x,
+                parent.rect.width - hudRect.rect.width - 70f);
+
+        hudRect.anchoredPosition = Vector2.SmoothDamp(
+            hudRect.anchoredPosition, target, ref positionVelocity, 0.18f,
+            Mathf.Infinity, Time.unscaledDeltaTime);
     }
 
     private void OnEnable()
@@ -50,7 +72,7 @@ public class BatteryEnergy : MonoBehaviour
             return;
 
         charge = Mathf.Max(0f, charge - drain * Time.deltaTime);
-        UpdateLabel();
+        UpdateSegments();
 
         if (!HasPower && camerasOpen && cameraToggle != null)
             cameraToggle.CloseCameras();
@@ -66,43 +88,26 @@ public class BatteryEnergy : MonoBehaviour
             subscribedManager.NightStarted -= ResetCharge;
         subscribedManager = manager;
         if (subscribedManager != null)
+        {
             subscribedManager.NightStarted += ResetCharge;
+            if (subscribedManager.State == GameState.Playing && subscribedManager.NightNumber > 0
+                && (capacityManager != subscribedManager || capacityNight != subscribedManager.NightNumber))
+                ResetCharge(subscribedManager.NightNumber);
+        }
     }
 
     private void ResetCharge(int night)
     {
-        charge = 100f;
-        UpdateLabel();
+        capacityManager = subscribedManager;
+        capacityNight = night;
+        capacity = Mathf.Max(25f, 100f - (night - 1) * capacityLossPerNight);
+        charge = capacity;
+        UpdateSegments();
     }
 
-    private void CreateLabel()
+    private void UpdateSegments()
     {
-        var labelObject = new GameObject("ChargePercent", typeof(RectTransform));
-        labelObject.transform.SetParent(transform, false);
-        chargeLabel = labelObject.AddComponent<TextMeshProUGUI>();
-        chargeLabel.alignment = TextAlignmentOptions.Center;
-        chargeLabel.color = Color.white;
-        chargeLabel.fontSize = 30f;
-        chargeLabel.raycastTarget = false;
-
-        Canvas canvas = GetComponentInParent<Canvas>();
-        TMP_Text existingText = canvas != null ? canvas.GetComponentInChildren<TMP_Text>() : null;
-        if (existingText != null)
-            chargeLabel.font = existingText.font;
-
-        RectTransform rect = chargeLabel.rectTransform;
-        rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
-        rect.pivot = new Vector2(0f, 0.5f);
-        rect.sizeDelta = new Vector2(120f, 50f);
-        rect.anchoredPosition = new Vector2(12f, 0f);
-    }
-
-    private void UpdateLabel()
-    {
-        if (chargeLabel != null)
-            chargeLabel.text = $"{charge:0.0}%";
-
-        int litCells = Mathf.CeilToInt(charge / 25f);
+        int litCells = Mathf.CeilToInt(charge / capacity * 4f);
         for (int i = 0; segments != null && i < segments.Length; i++)
         {
             if (segments[i] != null)

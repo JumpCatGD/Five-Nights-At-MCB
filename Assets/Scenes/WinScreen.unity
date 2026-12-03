@@ -172,7 +172,7 @@ VideoPlayer:
   m_DataSource: 0
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
-  m_AudioOutputMode: 2
+  m_AudioOutputMode: 1
   m_TargetAudioSources:
   - {fileID: 0}
   m_DirectAudioVolumes:
@@ -181,7 +181,7 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 0
   m_WaitForFirstFrame: 1
@@ -338,9 +338,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f28a8fa2d89949643a3f9a275ca8c7e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WinScreenUI
-  videoPlayer: {fileID: 0}
+  videoPlayer: {fileID: 339905280}
   nextSceneName: MainMenu
-  maxNights: 6
+  maxNights: 5
+  happyEnd: {fileID: -6237939613934936925, guid: 91522f6062dc47c45977ae40269ddd84, type: 3}
+  happyEndFadeSeconds: 2.5
+  happyEndHoldSeconds: 8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

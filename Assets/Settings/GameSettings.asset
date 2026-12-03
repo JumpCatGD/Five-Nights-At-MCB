@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5923795f7407674ab48a274f11d4fe3, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: Assembly-CSharp::GameSettings
-  totalNights: 6
+  totalNights: 5
   startingNight: 1
   secondsPerGameHour: 60
   hoursPerNight: 6
