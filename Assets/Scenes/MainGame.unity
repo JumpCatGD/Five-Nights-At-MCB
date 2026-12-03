@@ -2575,8 +2575,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4c148f99e854f2483a739222264a49c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatteryEnergy
-  cameraDrainPerSecond: 0.1
-  flashlightDrainPerSecond: 0.4
+  cameraDrainPerSecond: 0.55
+  flashlightDrainPerSecond: 1.2
   cameraView: {fileID: 1278318562}
   cameraFlashlight: {fileID: 1278318568}
   officePan: {fileID: 2070781706}

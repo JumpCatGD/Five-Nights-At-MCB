@@ -7,8 +7,8 @@ public class BatteryEnergy : MonoBehaviour
 {
     public static BatteryEnergy Instance { get; private set; }
 
-    [SerializeField, Min(0f)] private float cameraDrainPerSecond = 0.10f;
-    [SerializeField, Min(0f)] private float flashlightDrainPerSecond = 0.40f;
+    [SerializeField, Min(0f)] private float cameraDrainPerSecond = 0.55f;
+    [SerializeField, Min(0f)] private float flashlightDrainPerSecond = 1.2f;
     [SerializeField] private GameObject cameraView;
     [SerializeField] private CameraFlashlightHold cameraFlashlight;
     [SerializeField] private EdgeCameraPan officePan;

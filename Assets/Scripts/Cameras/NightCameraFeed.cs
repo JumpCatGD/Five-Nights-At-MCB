@@ -40,6 +40,8 @@ public class NightCameraFeed : MonoBehaviour
     bool open;
     bool ready;
     RoomPose shifted;
+    CameraStaticOverlay staticOverlay;
+    readonly HashSet<Teacher> seenOnCamera = new();
 
     public bool IsReady => ready;
     public int CurrentIndex => index;
@@ -71,6 +73,7 @@ public class NightCameraFeed : MonoBehaviour
         }
 
         Instance = this;
+        staticOverlay = gameObject.AddComponent<CameraStaticOverlay>();
         SceneManager.sceneLoaded += OnSceneLoaded;
 
         Scene night = SceneManager.GetSceneByName("Night");
@@ -125,11 +128,44 @@ public class NightCameraFeed : MonoBehaviour
                 }
             }
 
-            bool here = open
-                && !teacher.IsInDoor
-                && teacher.Current != null
-                && teacher.Current.Id == viewed;
+            bool here = open && IsWatching(teacher, viewed);
+            if (here && !seenOnCamera.Contains(teacher))
+            {
+                seenOnCamera.Add(teacher);
+                if (staticOverlay != null)
+                    staticOverlay.Burst(0.14f);
+            }
+            else if (!here)
+            {
+                seenOnCamera.Remove(teacher);
+            }
+
             teacher.SetVisibleOnMonitor(here);
+        }
+
+        if (staticOverlay != null)
+        {
+            bool playing = GameManager.Instance == null || GameManager.Instance.State == GameState.Playing;
+            staticOverlay.Present(open && playing);
+        }
+    }
+
+    bool IsWatching(Teacher teacher, LocationId viewed)
+    {
+        return teacher != null
+            && !teacher.IsInDoor
+            && teacher.Current != null
+            && teacher.Current.Id == viewed;
+    }
+
+    void RememberOccupants()
+    {
+        seenOnCamera.Clear();
+        LocationId viewed = Cameras[index];
+        foreach (Teacher teacher in teachers)
+        {
+            if (IsWatching(teacher, viewed))
+                seenOnCamera.Add(teacher);
         }
     }
 
@@ -243,6 +279,9 @@ public class NightCameraFeed : MonoBehaviour
         FitToOldMonitor(room);
         Frame(room);
         MatchTeachers();
+        RememberOccupants();
+        if (staticOverlay != null)
+            staticOverlay.Burst();
 
         var player = FindAnyObjectByType<PlayerStatusStub>();
         if (player != null)

@@ -23,7 +23,7 @@ MonoBehaviour:
   - Location: 2
     Sprite: {fileID: 21300000, guid: 3b2e931906edd7c45a5758b1c595b50d, type: 3}
   - Location: 1
-    Sprite: {fileID: 21300000, guid: 31b1b13e8d446774aaf4e09e6f76922c, type: 3}
+    Sprite: {fileID: 21300000, guid: 6261abc98fddbce439297646043da614, type: 3}
   - Location: 8
     Sprite: {fileID: 21300000, guid: 3d16f741843817b4ebb05a678f57bc15, type: 3}
   - Location: 9
