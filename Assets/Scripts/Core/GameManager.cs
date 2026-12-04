@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public enum GameState
 {
@@ -142,7 +143,7 @@ public class GameManager : MonoBehaviour
     Image scareBg;
     Image scareFace;
     Image scareOverlay;
-    Text scareText;
+    TextMeshProUGUI scareText;
     AudioSource scareAudio;
     AudioClip currentScareClip;
     bool scareLogged;
@@ -379,22 +380,19 @@ public class GameManager : MonoBehaviour
         // 4. ��������� �������
         var textObject = new GameObject("Verdict");
         textObject.transform.SetParent(scareRoot.transform, false);
-        scareText = (Text)textObject.AddComponent(typeof(Text));
-        scareText.text = "��� ���������";
-        scareText.alignment = TextAnchor.MiddleCenter;
+        scareText = textObject.AddComponent<TextMeshProUGUI>();
+        scareText.text = "ВАС ОТЧИСЛИЛИ";
+        scareText.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/HomeVideo-Regular SDF");
+        if (scareText.font != null)
+            scareText.font.TryAddCharacters(scareText.text);
+        scareText.alignment = TextAlignmentOptions.Center;
         scareText.fontSize = 86;
         scareText.color = new Color(0.62f, 0.02f, 0.04f, 1f);
-        scareText.font = (Font)Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
-        if (scareText.font == null)
-            scareText.font = (Font)Resources.Load("Fonts & Materials/LiberationSans", typeof(Font));
-        if (scareText.font == null)
-            scareText.font = Font.CreateDynamicFontFromOSFont("Arial", 86);
-        scareText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        scareText.verticalOverflow = VerticalWrapMode.Overflow;
+        scareText.textWrappingMode = TextWrappingModes.NoWrap;
+        scareText.overflowMode = TextOverflowModes.Overflow;
         scareText.enabled = false;
-        var outline = (Outline)textObject.AddComponent(typeof(Outline));
-        outline.effectColor = new Color(0.2f, 0f, 0f, 1f);
-        outline.effectDistance = new Vector2(4f, -3f);
+        scareText.outlineColor = new Color(0.2f, 0f, 0f, 1f);
+        scareText.outlineWidth = 0.15f;
         Stretch(scareText.rectTransform);
     }
     static Sprite WhiteSprite()
